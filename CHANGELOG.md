@@ -18,9 +18,11 @@ preserving all functionality:
   kept as a data-URI module (`src/assets/hero.js`) because this repo is
   pushed through a UTF-8-only connector.
 - Zero-dependency `scripts/build.mjs` (+ `--check`), `scripts/serve.mjs`,
-  `node:test` suites (core unit + smoke/honest-claims guardrails), GitHub
-  Actions CI, docs (architecture/development/privacy/roadmap), fictional
-  examples, issue/PR templates.
+  `node:test` suites (core unit + smoke/honest-claims guardrails), docs
+  (architecture/development/privacy/roadmap/CI — the Actions workflow is
+  prepared but needs a one-time web-UI add because the GitHub App token
+  cannot write workflow files; see `docs/CI.md`), fictional examples,
+  issue/PR templates.
 
 ## 0.1.0 — 2026-12-23
 

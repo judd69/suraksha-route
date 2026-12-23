@@ -85,7 +85,7 @@ dist/               generated bundle, committed so GitHub Pages needs no build s
 ```bash
 npm run serve   # http://localhost:4173
 npm run build   # regenerate dist/ from src/
-npm run check   # bundle freshness + tests + syntax check (CI runs this)
+npm run check   # bundle freshness + tests + syntax check (see docs/CI.md)
 ```
 
 Deployment: GitHub Pages, branch `main`, folder `/`. See
