@@ -1,0 +1,32 @@
+{
+  "schema": "suraksharoute-sync/v1",
+  "exported_at": "2026-12-23T01:20:00.000Z",
+  "school": "Demo School (fictional)",
+  "route": "Route B · Powai → School gate",
+  "attendant": "Demo Attendant",
+  "children": [
+    {
+      "code": "SR-001",
+      "name": "Aarav Sharma",
+      "stop": "Powai Plaza",
+      "guardian": "Mrs Sharma",
+      "phone": "",
+      "status": "boarded"
+    }
+  ],
+  "stop_coordinates": {
+    "Powai Plaza": {
+      "lat": 19.1176,
+      "lon": 72.906
+    }
+  },
+  "events": [
+    {
+      "id": "ev-example-1",
+      "ts": "2026-12-23T01:14:00.000Z",
+      "route": "Route B · Powai → School gate",
+      "title": "Stop closed — Powai Plaza",
+      "detail": "Fictional example event"
+    }
+  ]
+}

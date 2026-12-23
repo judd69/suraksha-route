@@ -65,7 +65,32 @@ Where it tries to differ:
 
 ## Tech
 
-Single self-contained `index.html` — vanilla JS with GSAP + ScrollTrigger animation (reduced-motion and no-GSAP fallbacks included), phone-friendly responsive layout. No build step, no backend, no tracking.
+Vanilla JS with GSAP + ScrollTrigger animation (reduced-motion and no-GSAP fallbacks included), phone-friendly responsive layout, no backend, no tracking, zero dependencies.
+
+The repo is structured like a product, not a single HTML file:
+
+```
+index.html          page shell (~58 KB markup)
+src/core/           pure logic, unit-tested (manifest, pricing, geo, planning, text)
+src/js/             UI modules (motion, dispatch desk, planner, command centre, field ops…)
+src/styles/         numbered CSS layers
+src/assets/         hero illustration (optimised data-URI module)
+scripts/            zero-dependency bundler + dev server
+tests/              node:test core unit tests + smoke/honest-claims guardrails
+docs/               architecture · development · privacy · roadmap
+examples/           fictional manifest / telemetry / sync-packet samples
+dist/               generated bundle, committed so GitHub Pages needs no build step
+```
+
+```bash
+npm run serve   # http://localhost:4173
+npm run build   # regenerate dist/ from src/
+npm run check   # bundle freshness + tests + syntax check (CI runs this)
+```
+
+Deployment: GitHub Pages, branch `main`, folder `/`. See
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the module contract and the
+honest limits of a static page.
 
 ## License
 
