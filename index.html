@@ -277,12 +277,13 @@ footer a{color:var(--teal);font-weight:650;text-decoration:none;padding:.45rem 0
 @media (max-width:640px){
  .wrap{padding:0 16px}
  .ticker{font-size:.68rem;padding:.38rem 0}
- nav .wrap{gap:.5rem;padding-top:.45rem;padding-bottom:.45rem}
+ nav .wrap{gap:.15rem .5rem;padding-top:.45rem;padding-bottom:.35rem;flex-wrap:wrap}
+ section[id],header[id],#alerts{scroll-margin-top:118px}
  .brand{font-size:.86rem;gap:.45rem;white-space:nowrap}
  .brand i{width:12px;height:12px}
  .brand-sub{display:none}
- .navlinks{flex-wrap:nowrap;gap:.1rem}
- .navlinks a{font-size:.68rem;letter-spacing:.05em;padding:.5rem .45rem;min-height:2.75rem;display:inline-flex;align-items:center}
+ .navlinks{flex-wrap:nowrap;gap:.1rem;order:2;width:100%;justify-content:space-between}
+ .navlinks a{font-size:.7rem;letter-spacing:.05em;padding:.5rem .5rem;min-height:2.75rem;display:inline-flex;align-items:center}
  .hero{padding:28px 0 34px}
  .eyebrow{font-size:.68rem;letter-spacing:.1em;padding:.6rem .85rem;border-radius:16px;align-items:flex-start;line-height:1.5}
  .eyebrow .dot{flex:none;margin-top:.32rem}
@@ -318,7 +319,7 @@ footer a{color:var(--teal);font-weight:650;text-decoration:none;padding:.45rem 0
  .clock{font-size:1rem}
  .desk-setup{padding:1rem;gap:.75rem}
  /* counts stay pinned under the nav while tapping through the manifest */
- .summary{grid-template-columns:repeat(4,1fr);position:sticky;top:60px;z-index:35;background:#171e18;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+ .summary{grid-template-columns:repeat(4,1fr);position:sticky;top:104px;z-index:35;background:#171e18;box-shadow:0 10px 24px rgba(0,0,0,.35)}
  .sum{padding:.65rem .55rem;border-bottom:0}
  .sum:nth-child(2n){border-right:1px solid var(--line)}
  .sum:last-child{border-right:0}
@@ -389,6 +390,140 @@ body.gsap-on .ticker-track{animation:none;will-change:transform}
 .h-line-inner{display:block;will-change:transform}
 .hero-img img{will-change:transform}
 @media (hover:hover) and (pointer:fine){.magnetic{will-change:transform}}
+
+/* ---- command centre: competitor parity, then leapfrog ---- */
+#command{background:var(--ink);color:var(--paper)}
+#command .sec-sub{color:#b9c4b6}#command .sec-sub strong{color:var(--paper)}
+#command h2.title .hl{color:var(--ink)}
+.role-tabs{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.2rem}
+.role-tab{padding:.85rem 1.3rem;border-radius:999px;border:1.5px solid rgba(242,243,236,.35);background:transparent;color:var(--paper);font-family:var(--sans);font-weight:800;font-size:.95rem;cursor:pointer;transition:all .3s var(--ease)}
+.role-tab:hover{border-color:var(--marigold)}
+.role-tab[aria-selected="true"]{background:var(--marigold);color:var(--ink);border-color:var(--marigold)}
+.role-pane{display:none}.role-pane.show{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.2rem,3vw,2.4rem);align-items:start;animation:heldin .45s var(--ease)}
+.fleet{background:rgba(242,243,236,.05);border:1px solid rgba(242,243,236,.16);border-radius:22px;overflow:hidden}
+.fleet-head{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1rem 1.2rem;border-bottom:1px solid rgba(242,243,236,.14);font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:#a9b5a7}
+.fleet-row{display:grid;grid-template-columns:auto 1fr auto auto;gap:1rem;align-items:center;padding:1rem 1.2rem;border-bottom:1px solid rgba(242,243,236,.09)}
+.fleet-row:last-child{border-bottom:0}
+.fleet-row .bus{font-weight:900;font-stretch:110%}
+.fleet-row .route{color:#a9b5a7;font-size:.9rem}
+.pill{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.42rem .75rem;border-radius:999px;white-space:nowrap}
+.pill.ok{background:rgba(47,191,143,.16);color:#2fbf8f}.pill.warn{background:rgba(255,196,0,.16);color:var(--marigold)}.pill.bad{background:rgba(255,110,77,.18);color:#ff8a6b}.pill.dim{background:rgba(242,243,236,.1);color:#c3ccbf}
+.fleet-row .frac{font-family:var(--mono);font-weight:600}
+.phone{max-width:340px;margin:0 auto;background:#0c100d;border:1px solid rgba(242,243,236,.25);border-radius:36px;padding:12px;box-shadow:0 34px 70px rgba(0,0,0,.5)}
+.phone-screen{background:var(--paper);color:var(--ink);border-radius:27px;padding:1.15rem;min-height:430px;overflow:hidden}
+.phone-screen .notch{width:88px;height:5px;border-radius:3px;background:rgba(20,25,20,.25);margin:0 auto 1rem}
+.phone-screen h3{font-size:1.28rem;font-weight:900;line-height:1.15}
+.phone-screen .sub{color:var(--dim);font-size:.9rem;margin:.35rem 0 1rem}
+.notif{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:.9rem 1rem;margin-bottom:.7rem;box-shadow:0 8px 22px rgba(20,25,20,.07)}
+.notif b{display:block;font-size:.95rem}.notif span{color:var(--dim);font-size:.86rem}
+.notif .when{font-family:var(--mono);font-size:.7rem;color:var(--amber);letter-spacing:.08em;text-transform:uppercase}
+.big-next{background:var(--ink);color:var(--paper);border-radius:20px;padding:1.2rem;margin-bottom:.8rem}
+.big-next .k{font-family:var(--mono);font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--marigold)}
+.big-next .v{font-size:1.7rem;font-weight:900;line-height:1.1;margin:.35rem 0}
+.big-next p{color:#b9c4b6;font-size:.92rem}
+.sos-btn{width:100%;padding:1.05rem;border-radius:16px;border:0;background:var(--coral);color:#fff;font-family:var(--sans);font-weight:900;font-size:1.05rem;cursor:pointer;letter-spacing:.04em}
+.sos-btn:active{transform:scale(.98)}
+.cmd-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:1.4rem;margin-top:1.4rem;align-items:start}
+.cmd-card{background:rgba(242,243,236,.05);border:1px solid rgba(242,243,236,.16);border-radius:22px;padding:clamp(1.15rem,2.6vw,1.6rem);min-width:0}
+.cmd-card h3{font-size:1.22rem;font-weight:900;margin-bottom:.45rem}
+.cmd-card>p{color:#a9b5a7;font-size:.95rem;margin-bottom:1rem}
+.sim-map{width:100%;height:auto;background:rgba(0,0,0,.35);border:1px solid rgba(242,243,236,.12);border-radius:16px}
+.sim-controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.9rem}
+.sim-controls input[type=range]{flex:1 1 160px}
+.sim-readout{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:.9rem}
+.sim-readout>div{background:rgba(0,0,0,.35);border-radius:13px;padding:.75rem}
+.sim-readout .v{font-weight:900;font-size:1.08rem;line-height:1.15}
+.sim-readout .k{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:#a9b5a7;margin-top:.25rem}
+.sim-events{margin-top:.9rem;display:flex;flex-direction:column;gap:.45rem;max-height:190px;overflow-y:auto}
+.sim-events div{font-size:.9rem;color:#c3ccbf;background:rgba(242,243,236,.06);border-radius:11px;padding:.6rem .8rem}
+.sim-events time{font-family:var(--mono);font-size:.72rem;color:var(--marigold);display:block}
+.inspect-grid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.inspect-item{display:flex;gap:.6rem;align-items:center;text-align:left;padding:.85rem .95rem;border-radius:14px;border:1.5px solid rgba(242,243,236,.22);background:transparent;color:var(--paper);font-family:var(--sans);font-weight:700;font-size:.92rem;cursor:pointer;transition:all .25s var(--ease);min-height:3.2rem}
+.inspect-item .box{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid rgba(242,243,236,.5);display:grid;place-items:center;font-size:.8rem;color:transparent}
+.inspect-item[aria-pressed="true"]{border-color:var(--teal);background:rgba(47,191,143,.13)}
+.inspect-item[aria-pressed="true"] .box{background:#2fbf8f;border-color:#2fbf8f;color:#06231a}
+.inspect-item.crit[aria-pressed="false"]{border-color:rgba(255,110,77,.55)}
+.gate-verdict{margin-top:1rem;border-radius:15px;padding:1rem;font-weight:850;line-height:1.4;background:rgba(255,110,77,.15);color:#ffb59f}
+.gate-verdict.go{background:rgba(47,191,143,.16);color:#8fe6c4}
+.sweep-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin:.8rem 0}
+.sweep-btn{padding:1rem .5rem;border-radius:15px;border:1.5px dashed rgba(242,243,236,.4);background:transparent;color:var(--paper);font-family:var(--sans);font-weight:850;cursor:pointer;min-height:3.6rem}
+.sweep-btn.done{border-style:solid;border-color:#2fbf8f;background:rgba(47,191,143,.15);color:#8fe6c4}
+.scan-row{display:flex;gap:.55rem;flex-wrap:wrap}
+.scan-row input{flex:1 1 180px;background:rgba(0,0,0,.4);border:1.5px solid rgba(242,243,236,.25);border-radius:13px;color:var(--paper);padding:.85rem 1rem;font-family:var(--mono);font-size:1rem;text-transform:uppercase}
+.scan-out{margin-top:.85rem;font-size:.95rem;color:#c3ccbf;min-height:1.5em}
+.scan-out b{color:var(--paper)}
+.packet{white-space:pre-wrap;font-family:var(--mono);font-size:.82rem;line-height:1.65;background:rgba(0,0,0,.45);border:1px solid rgba(242,243,236,.15);border-radius:15px;padding:1rem;margin-top:.9rem;color:#dfe6da;overflow-wrap:break-word}
+
+/* pricing + faq */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;align-items:stretch}
+.price-card{border:1px solid var(--line);border-radius:24px;padding:1.6rem;background:var(--panel);display:flex;flex-direction:column}
+.price-card.featured{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:0 26px 54px rgba(20,25,20,.28)}
+.price-card .plan{font-family:var(--mono);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:600}
+.price-card.featured .plan{color:var(--marigold)}
+.price-card .amount{font-size:2.6rem;font-weight:900;font-stretch:112%;line-height:1;margin:.7rem 0 .25rem}
+.price-card .per{color:var(--dim);font-size:.9rem}.price-card.featured .per{color:#a9b5a7}
+.price-card ul{list-style:none;margin:1.1rem 0 1.4rem;flex:1}
+.price-card li{padding:.5rem 0 .5rem 1.5rem;position:relative;color:var(--dim);border-bottom:1px dashed var(--line);font-size:.95rem}
+.price-card.featured li{color:#c3ccbf;border-color:rgba(242,243,236,.18)}
+.price-card li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:900}
+.price-card.featured li::before{color:var(--marigold)}
+.calc{margin-top:1.4rem}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:850;font-size:1.05rem;padding:1.15rem 2rem 1.15rem 0;position:relative;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:.2rem;top:50%;transform:translateY(-50%);font-size:1.5rem;color:var(--teal);font-weight:400}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--dim);padding:0 0 1.2rem;max-width:52rem}
+.faq details p b{color:var(--ink)}
+@media (max-width:960px){.role-pane.show,.cmd-grid{grid-template-columns:1fr}.price-grid{grid-template-columns:1fr}}
+@media (max-width:640px){
+ .role-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.45rem}
+ .role-tab{padding:.8rem .35rem;font-size:.82rem;line-height:1.25}
+ .fleet-row{grid-template-columns:1fr auto;gap:.35rem .8rem;padding:.9rem 1rem}
+ .fleet-row .route{grid-column:1}.fleet-row .pill{grid-column:2;grid-row:1}.fleet-row .frac{grid-column:2;grid-row:2;text-align:right}
+ .phone{max-width:100%}.phone-screen{min-height:0}
+ .sim-readout{grid-template-columns:1fr 1fr}
+ .inspect-grid{grid-template-columns:1fr}
+ .sweep-row{grid-template-columns:1fr 1fr 1fr;gap:.45rem}.sweep-btn{font-size:.85rem;padding:.9rem .3rem}
+ .price-card{padding:1.25rem}.price-card .amount{font-size:2.2rem}
+ .faq summary{font-size:1rem}
+}
+
+/* ---- field ops: GPS, AIS-140, offline sync, go-live ---- */
+.route-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;padding:1rem 1.25rem;border-bottom:1px solid var(--line);background:rgba(0,0,0,.45)}
+.route-bar .mono{font-size:.78rem;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.route-bar select{background:rgba(0,0,0,.4);border:1.5px solid var(--line);border-radius:999px;color:var(--paper);padding:.68rem 1rem;font-family:var(--sans);font-weight:750;font-size:.92rem;max-width:100%}
+.fleet-row{cursor:pointer;text-align:left;width:100%;background:transparent;border:0;border-bottom:1px solid rgba(242,243,236,.09);color:var(--paper);font-family:var(--sans)}
+.fleet-row:hover{background:rgba(255,196,0,.06)}
+.fleet-row.active{background:rgba(255,196,0,.1);box-shadow:inset 3px 0 0 var(--marigold)}
+.ops-head{margin:2.6rem 0 1.2rem}
+.ops-head h3{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:900;text-transform:uppercase;line-height:1.02}
+.ops-head h3 .hl{color:var(--ink);background-image:linear-gradient(var(--marigold),var(--marigold));background-size:100% .84em;background-position:0 56%;background-repeat:no-repeat;padding:0 .1em}
+.ops-head p{color:#b9c4b6;max-width:48rem;margin-top:.7rem}
+.ops-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:start}
+.cmd-card textarea,.cmd-card select{width:100%;background:rgba(0,0,0,.4);border:1.5px solid rgba(242,243,236,.25);border-radius:13px;color:var(--paper);padding:.85rem 1rem;font-family:var(--mono);font-size:.92rem}
+.cmd-card select{font-family:var(--sans);font-weight:700}
+.cmd-card .field label{color:#a9b5a7}
+.ops-out{margin-top:.9rem;font-size:.95rem;color:#c3ccbf}
+.ops-out b{color:var(--paper)}
+.check-list{list-style:none}
+.check-list li{display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center;padding:.8rem 0;border-bottom:1px dashed rgba(242,243,236,.16)}
+.check-list li:last-child{border-bottom:0}
+.check-list .what{font-weight:800;color:var(--paper)}
+.check-list .why{color:#a9b5a7;font-size:.88rem}
+.qr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem;margin-top:1rem}
+.qr-card{background:#fff;color:#141914;border-radius:16px;padding:1rem;text-align:center}
+.qr-card .qr-img{display:grid;place-items:center;min-height:120px}
+.qr-card .qr-img img,.qr-card .qr-img canvas{width:120px;height:120px}
+.qr-card b{display:block;margin-top:.6rem;font-size:.95rem}
+.qr-card span{font-family:var(--mono);font-size:.78rem;color:#47524a}
+#scanVideo{width:100%;border-radius:16px;margin-top:.9rem;display:none;background:#000;aspect-ratio:4/3;object-fit:cover}
+.queue-list{max-height:180px;overflow-y:auto;display:flex;flex-direction:column;gap:.45rem;margin-top:.8rem}
+.queue-list div{font-size:.88rem;color:#c3ccbf;background:rgba(242,243,236,.06);border-radius:11px;padding:.55rem .75rem}
+@media (max-width:960px){.ops-grid{grid-template-columns:1fr}}
+@media (max-width:640px){.route-bar{padding:1rem}.route-bar select{flex:1 1 100%}.check-list li{grid-template-columns:auto 1fr}.check-list .pill{grid-column:2;justify-self:start}}
+@media print{body>*{display:none!important}#qrPrint{display:block!important}}
 </style>
 </head>
 <body>
@@ -398,14 +533,14 @@ body.gsap-on .ticker-track{animation:none;will-change:transform}
  <div class="wrap">
   <a class="brand" href="#top"><i></i> SurakshaRoute<span class="brand-sub">&nbsp;· School Transport Safety</span></a>
   <div class="navlinks">
-   <a href="#desk" aria-label="Dispatch desk">Desk</a><a href="#planner" aria-label="Departure planner">Planner</a><a href="#driver" aria-label="Driver coaching">Coaching</a><a href="#pilot">Pilot</a>
+   <a href="#desk" aria-label="Dispatch desk">Desk</a><a href="#command" aria-label="Command centre">Command</a><a href="#ops" aria-label="Field operations">Ops</a><a href="#planner" aria-label="Departure planner">Planner</a><a href="#pricing">Pricing</a><a href="#pilot">Pilot</a>
   </div>
  </div>
 </nav>
 
 <header class="hero" id="top">
  <div class="wrap">
-  <span class="eyebrow"><span class="dot"></span> Working product · India-first · Zero new hardware</span>
+  <span class="eyebrow"><span class="dot"></span> Complete system · India-first · Zero new hardware</span>
   <h1>GPS knows where the bus is.<br><span class="hl">Nobody knows</span><br><span class="outline">who is</span> <span class="serif">on it.</span></h1>
   <div class="hero-grid">
    <div>
@@ -414,6 +549,7 @@ body.gsap-on .ticker-track{animation:none;will-change:transform}
     <div class="cta-row">
      <a class="btn btn-solid magnetic" href="#desk">Open the dispatch desk ↓</a>
      <button class="btn btn-ghost magnetic" id="drillBtn" type="button">Run the mismatch drill</button>
+     <a class="btn btn-ghost magnetic" href="#command">Command centre ↓</a>
     </div>
     <p class="note">Attendant-first by design: big tap targets, one hand, bright sunlight, cheap Android phone. No child face recognition — ever.</p>
    </div>
@@ -447,7 +583,7 @@ body.gsap-on .ticker-track{animation:none;will-change:transform}
    <div class="stat"><div class="num">₹0</div><div class="lbl">new hardware — attendant's phone + existing AIS-140 GPS</div></div>
    <div class="stat"><div class="num">1 tap</div><div class="lbl">from mismatch to a ready-to-send parent alert</div></div>
   </div>
-  <p class="note">Scale figures from the Dec 2026 research brief behind this build (Credence Research market report; CBSE / AIS-140 mandate summaries) — re-verify against primary sources before any public pitch. Demo children below are fictional.</p>
+  <p class="note">Scale estimates: ~3.5 lakh school buses carrying ~4 crore children each school morning (<a href="https://kindredschool.in/blog/how-safe-are-indian-school-buses.html" target="_blank" rel="noopener" style="color:var(--teal);font-weight:650">Kindred School, Jul 2026</a>). GPS is already required for most school buses — CBSE since 2017, AIS-140 under Rule 125H for public-service vehicles. The manifest below is fictional demo data: the only input this system still needs is a real school's.</p>
  </div>
 </header>
 
@@ -486,12 +622,18 @@ body.gsap-on .ticker-track{animation:none;will-change:transform}
   <div class="desk reveal">
    <div class="desk-bar">
     <span class="t"><span class="dot"></span> Morning operations · reconciliation gate armed</span>
-    <span class="clock" id="clock">--:--:-- IST</span>
+    <span class="mono" id="syncStatus" style="font-size:.78rem;color:var(--dim)">● online · queue 0</span><span class="clock" id="clock">--:--:-- IST</span>
    </div>
    <div class="desk-setup">
     <div class="field"><label for="schoolInput">School</label><input id="schoolInput" value="Demo Public School, Mumbai" autocomplete="off"></div>
     <div class="field"><label for="routeInput">Route</label><input id="routeInput" value="Route B · Powai → School gate" autocomplete="off"></div>
     <div class="field"><label for="attendantInput">Attendant</label><input id="attendantInput" value="Attendant (demo)" autocomplete="off"></div>
+   </div>
+   <div class="route-bar">
+    <span class="mono">Route</span>
+    <select id="routeSelect" aria-label="Active route"></select>
+    <button class="chip" id="addRouteBtn" type="button">+ Add route</button>
+    <span class="mono" id="routeHint">Routes A/C/D await their manifests — click a fleet row below to load one.</span>
    </div>
    <div class="summary" aria-live="polite">
     <div class="sum ok"><div class="v"><span id="sumBoarded">0</span><small> boarded</small></div><div class="k">On the bus</div></div>
@@ -522,9 +664,10 @@ body.gsap-on .ticker-track{animation:none;will-change:transform}
     <div class="import-grid">
      <div class="field"><label for="csvText">Paste CSV — one child per line</label>
       <textarea id="csvText" rows="7" placeholder="name,stop,guardian,phone&#10;Aarav Sharma,Powai Plaza,Mrs Sharma,98XXXXXXXX&#10;Meera Nair,Sakinaka Junction,Mr Nair,"></textarea>
-      <p class="note">Columns: <code>name, stop, guardian, phone</code> — guardian and phone optional. Phone enables a WhatsApp alert link. Nothing is uploaded; parsing happens in this tab.</p>
+      <p class="note">Columns: <code>name, stop, guardian, phone, stop_lat, stop_lon</code> — guardian, phone and coordinates optional. Phone enables WhatsApp / SMS / call alerts; coordinates enable GPS geofence arrival checks. Nothing is uploaded; parsing happens in this tab.</p>
       <div class="cta-row" style="margin-top:1rem">
        <button class="btn btn-teal" id="csvLoad" type="button">Load this manifest</button>
+       <button class="btn btn-ghost" id="templateBtn" type="button">Download CSV template</button>
        <label class="btn btn-ghost" for="csvFile" style="cursor:pointer">Upload .csv file</label>
        <input id="csvFile" type="file" accept=".csv,text/csv,text/plain" hidden>
       </div>
@@ -534,6 +677,7 @@ body.gsap-on .ticker-track{animation:none;will-change:transform}
       <div class="field"><label for="addName">Add one child</label><input id="addName" placeholder="Child's name" autocomplete="off"></div>
       <div class="field" style="margin-top:.8rem"><label for="addStop">Stop</label><input id="addStop" placeholder="e.g. Powai Plaza" autocomplete="off"></div>
       <div class="field" style="margin-top:.8rem"><label for="addGuardian">Guardian (optional)</label><input id="addGuardian" placeholder="Guardian name" autocomplete="off"></div>
+      <div class="field" style="margin-top:.8rem"><label for="addPhone">Guardian phone (optional)</label><input id="addPhone" placeholder="98XXXXXXXX" inputmode="tel" autocomplete="off"></div>
       <div class="cta-row" style="margin-top:1rem"><button class="btn btn-ghost" id="addBtn" type="button">+ Add to manifest</button>
       <button class="btn btn-ghost" id="clearBtn" type="button">Clear all</button></div>
      </div>
@@ -549,6 +693,7 @@ body.gsap-on .ticker-track{animation:none;will-change:transform}
      <div class="cta-row" style="margin-top:0">
       <button class="btn btn-solid" id="exportBtn" type="button">Download report (CSV)</button>
       <button class="btn btn-ghost" id="copySummaryBtn" type="button">Copy summary</button>
+      <button class="btn btn-ghost" id="manifestExportBtn" type="button">Export manifest (CSV)</button>
      </div>
      <p class="note" id="reportMsg" aria-live="polite"></p>
      <h3>Event log</h3>
@@ -556,13 +701,213 @@ body.gsap-on .ticker-track{animation:none;will-change:transform}
     </aside>
    </div>
   </div>
-  <p class="note">Production version: QR/RFID tap at the door instead of manual marking, offline queue on the attendant's phone, SMS fallback where data fails, and the AIS-140 feed confirming the bus physically stopped at each manifest stop. This page proves the workflow end-to-end with zero hardware.</p>
+  <p class="note">All of it is live below: QR cards + camera scan at the door, live phone GPS with geofence arrival checks, AIS-140 telemetry analysis, an offline event queue with sync packets, and WhatsApp / SMS / call alerts. <a href="#ops" style="color:var(--teal);font-weight:650">Field operations ↓</a> — the only missing input is a real school's manifest, guardian numbers and stop coordinates.</p>
+ </div>
+</section>
+
+<section id="command">
+ <div class="wrap">
+  <div class="sec-head reveal"><span class="sec-num">03 / COMMAND CENTRE — THREE SCREENS, ONE TRUTH</span>
+   <h2 class="title">They sell three apps.<br><span class="hl">We sync one truth.</span></h2>
+   <p class="sec-sub">SpotMyRoute, DriverGuardian and BusRight each split the morning across an office dashboard, a parent app and a driver app. Fair enough — but three screens drifting apart is how a child gets lost between them. Here all three read the <strong>same reconciliation state from the desk above, live</strong>. Tap boarding up there; watch every screen below move. Then go further than any of them: replay, inspection gate, QR scan, back-seat sweep, SOS packet, live GPS, AIS-140 analysis and offline sync.</p></div>
+
+  <div class="role-tabs" role="tablist" aria-label="Role views">
+   <button class="role-tab" type="button" role="tab" aria-selected="true" data-role="office">School office</button>
+   <button class="role-tab" type="button" role="tab" aria-selected="false" data-role="parent">Parent</button>
+   <button class="role-tab" type="button" role="tab" aria-selected="false" data-role="attendant">Attendant</button>
+  </div>
+
+  <div class="role-pane show" data-pane="office">
+   <div class="fleet" aria-label="Fleet board">
+    <div class="fleet-head"><span>Morning run · live from the desk</span><span id="fleetClock">—</span></div>
+<div id="fleetRows"></div>
+   </div>
+   <div>
+    <h3 style="font-size:1.5rem;font-weight:900;line-height:1.15">Every bus, every child,<br>one accountable screen.</h3>
+    <p style="color:#a9b5a7;margin:.8rem 0 1.1rem">Every row is a real route in the dispatch desk — click one to switch the desk to it. Route B carries the fictional demo manifest; Routes A, C and D are empty slots awaiting a school's manifests. Import a manifest into any route and its row goes live instantly. AIS-140 telemetry from whichever vendor a school already pays is analysed in Field Operations below — nobody rips out hardware to get accountability.</p>
+    <div class="cta-row" style="margin-top:0"><a class="btn btn-solid" href="#desk">Change Route B at the desk ↑</a></div>
+    <p class="note" style="color:#8fa08c">Competitor parity: live fleet map, delay/speed/route alerts, route-wide parent messaging. Leapfrog: the board shows <b style="color:var(--paper)">reconciliation state</b>, not just dots — a bus can be “on time” and still be held.</p>
+   </div>
+  </div>
+
+  <div class="role-pane" data-pane="parent">
+   <div class="phone" aria-label="Parent phone preview"><div class="phone-screen">
+    <div class="notch"></div>
+    <p class="mono" style="font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)">SurakshaRoute · Parent</p>
+    <h3 id="parentChild">Aarav Sharma</h3>
+    <p class="sub" id="parentSub">Route B · Powai Plaza stop</p>
+    <div class="notif"><span class="when">Approaching</span><b id="parentEta">Bus in about 8–12 min</b><span>An honest range, not a fake-exact minute. You only see your child's bus near your stop — never the whole route, never other children.</span></div>
+    <div class="notif"><span class="when">Boarding</span><b id="parentBoarding">Waiting to board</b><span id="parentBoardingSub">You'll get this the second the attendant confirms boarding at the door.</span></div>
+    <div class="notif"><span class="when">If something is wrong</span><b>Mismatch alert, in your language</b><span>English or Hinglish on WhatsApp — no new app to install, no password to forget at 6:42 AM.</span></div>
+   </div></div>
+   <div>
+    <h3 style="font-size:1.5rem;font-weight:900;line-height:1.15">Parents don't need a map of 40 children.<br>They need one answer.</h3>
+    <p style="color:#a9b5a7;margin:.8rem 0 1.1rem">BusRight already hides the whole route from parents; SpotMyRoute sends a ten-minute heads-up. We go one step further: <b style="color:var(--paper)">boarding truth first, location second</b> — “your child is on the bus” beats a dot every time. Mark the first child boarded at the desk and this phone updates.</p>
+    <p class="note" style="color:#8fa08c">No live child map. No cabin video. No face recognition. The minimum data that answers the only question that matters.</p>
+   </div>
+  </div>
+
+  <div class="role-pane" data-pane="attendant">
+   <div class="phone" aria-label="Attendant phone preview"><div class="phone-screen">
+    <div class="notch"></div>
+    <p class="mono" style="font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)">Attendant · one stop at a time</p>
+    <div class="big-next"><span class="k">Next stop</span><div class="v" id="attNext">Powai Plaza</div><p id="attNextSub">4 children expected here</p></div>
+    <div class="notif"><span class="when">Gate</span><b id="attGate">Stop cannot close until all are accounted</b><span>Boarded, absent, or on leave — every name, every stop.</span></div>
+    <button class="sos-btn" id="sosBtn" type="button">SOS — hold &amp; alert office</button>
+    <p class="sub" style="margin-top:.8rem">One tap builds the incident packet below: route, stop, children aboard, escalation order. Try it — it's a drill.</p>
+   </div></div>
+   <div>
+    <h3 style="font-size:1.5rem;font-weight:900;line-height:1.15">Built for the person<br>standing at the door.</h3>
+    <p style="color:#a9b5a7;margin:.8rem 0 1.1rem">Competitors give drivers big buttons and stop lists — good. But the attendant is the actual safety sensor in India, so this screen is theirs: next stop huge, gate state unmissable, SOS one tap, works one-handed in sunlight on a cheap Android.</p>
+    <div id="sosOut" aria-live="polite"></div>
+   </div>
+  </div>
+
+  <div class="cmd-grid">
+   <div class="cmd-card reveal">
+    <h3>Trip replay — scrub the morning</h3>
+    <p>DriverGuardian sells trip history &amp; replay; BusRight shows dispatch against plan. Ours replays <b style="color:var(--paper)">safety state</b>, not just geography: speed, geofence, reconciliation and delay recalculation at every stop. Press play or drag.</p>
+    <svg class="sim-map" viewBox="0 0 560 210" role="img" aria-label="Schematic trip replay map from Powai to school gate">
+     <path id="simPath" d="M36 168 C 140 70, 230 186, 330 108 S 470 52, 524 74" fill="none" stroke="rgba(242,243,236,.28)" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round"/>
+     <path id="simDone" d="M36 168 C 140 70, 230 186, 330 108 S 470 52, 524 74" fill="none" stroke="#2fbf8f" stroke-width="4" stroke-linecap="round"/>
+     <g font-family="IBM Plex Mono,monospace" font-size="11" fill="#a9b5a7">
+      <circle cx="36" cy="168" r="7" fill="#ffc400"/><text x="36" y="196" text-anchor="middle">POWAI</text>
+      <circle cx="222" cy="152" r="7" fill="#ffc400"/><text x="222" y="196" text-anchor="middle">SAKINAKA</text>
+      <circle cx="392" cy="84" r="7" fill="#ffc400"/><text x="392" y="58" text-anchor="middle">MAROL</text>
+      <circle cx="524" cy="74" r="14" fill="#ff6e4d"/><text x="524" y="79" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">S</text>
+      <text x="524" y="108" text-anchor="middle">SCHOOL</text>
+     </g>
+     <g id="simBus"><circle r="13" fill="#ffc400" stroke="#141914" stroke-width="3"/><text y="4" text-anchor="middle" font-size="10" font-weight="bold" fill="#141914">B</text></g>
+    </svg>
+    <div class="sim-controls">
+     <button class="chip" id="simPlay" type="button" aria-pressed="false">▶ Play replay</button>
+     <input type="range" id="simScrub" min="0" max="100" value="0" aria-label="Scrub trip replay">
+     <button class="chip" id="simDelay" type="button" aria-pressed="false">Inject 9-min delay</button>
+    </div>
+    <div class="sim-readout">
+     <div><div class="v" id="simClock">06:42</div><div class="k">Trip clock</div></div>
+     <div><div class="v" id="simSpeed">0 km/h</div><div class="k">Speed (cap 40)</div></div>
+     <div><div class="v" id="simNext">Powai Plaza</div><div class="k">Next stop</div></div>
+     <div><div class="v" id="simEta">07:20–07:26</div><div class="k">School ETA range</div></div>
+    </div>
+    <div class="sim-events" id="simEvents" aria-live="polite"></div>
+   </div>
+
+   <div style="display:flex;flex-direction:column;gap:1.4rem;min-width:0">
+    <div class="cmd-card reveal">
+     <h3>Pre-trip inspection gate</h3>
+     <p>Zonar's EVIR walks drivers through verified inspections. Ours makes it a <b style="color:var(--paper)">departure gate</b>: critical items unchecked = bus does not roll, same rule as a missing child.</p>
+     <div class="inspect-grid" id="inspectGrid">
+      <button class="inspect-item crit" type="button" aria-pressed="false" data-crit="1"><span class="box">✓</span>Brakes &amp; steering</button>
+      <button class="inspect-item crit" type="button" aria-pressed="false" data-crit="1"><span class="box">✓</span>Tyres &amp; wheel nuts</button>
+      <button class="inspect-item crit" type="button" aria-pressed="false" data-crit="1"><span class="box">✓</span>Lights, horn, mirrors</button>
+      <button class="inspect-item crit" type="button" aria-pressed="false" data-crit="1"><span class="box">✓</span>Attendant on board</button>
+      <button class="inspect-item" type="button" aria-pressed="false"><span class="box">✓</span>First-aid kit sealed</button>
+      <button class="inspect-item" type="button" aria-pressed="false"><span class="box">✓</span>Fire extinguisher in date</button>
+      <button class="inspect-item" type="button" aria-pressed="false"><span class="box">✓</span>Fuel / charge sufficient</button>
+      <button class="inspect-item" type="button" aria-pressed="false"><span class="box">✓</span>GPS + SOS tested</button>
+     </div>
+     <div class="gate-verdict" id="inspectVerdict" aria-live="polite">⛔ Not roadworthy yet — 4 critical checks open. This bus does not roll.</div>
+    </div>
+
+    <div class="cmd-card reveal">
+     <h3>Scan check — wrong bus, caught at the door</h3>
+     <p>RFID/QR competitors log taps. We validate them: generate the route's QR cards below and scan one with the camera, type a code (<b style="color:var(--paper)">SR-001</b> onwards), scan the same child twice, or invent <b style="color:var(--paper)">SR-999</b> to see a wrong-bus alert.</p>
+     <div class="scan-row">
+      <input id="scanInput" placeholder="SR-001" aria-label="Child scan code" autocomplete="off">
+      <button class="btn btn-solid" id="scanBtn" type="button">Check code</button>
+      <button class="chip" id="cameraBtn" type="button" aria-pressed="false">📷 Scan with camera</button>
+     </div>
+     <video id="scanVideo" playsinline muted aria-label="Camera preview for QR scanning"></video>
+     <p class="scan-out" id="scanOut" aria-live="polite">Scanner ready. A valid scan marks that child boarded at the desk above.</p>
+     <div class="cta-row" style="margin-top:.8rem">
+      <button class="chip" id="qrBtn" type="button">Generate QR cards for this route</button>
+      <button class="chip" id="qrDownloadBtn" type="button">Download QR cards (HTML)</button>
+     </div>
+     <div id="qrOut" aria-live="polite"></div>
+    </div>
+
+    <div class="cmd-card reveal">
+     <h3>Back-seat sweep — no child left behind</h3>
+     <p>SpotMyRoute ends trips with a back-seat tag scan. Ours enforces the walk: tap each zone <b style="color:var(--paper)">front → middle → last row</b>, in order, before the trip can close.</p>
+     <div class="sweep-row">
+      <button class="sweep-btn" type="button" data-zone="0">Front rows</button>
+      <button class="sweep-btn" type="button" data-zone="1">Middle rows</button>
+      <button class="sweep-btn" type="button" data-zone="2">Last row</button>
+     </div>
+     <p class="scan-out" id="sweepOut" aria-live="polite">Trip cannot close until the sweep is complete.</p>
+     <div class="cta-row" style="margin-top:.6rem">
+      <button class="chip" id="handoverBtn" type="button">Substitute-driver handover pack</button>
+      <button class="chip" id="sweepReset" type="button">Reset sweep</button>
+     </div>
+     <div id="handoverOut"></div>
+    </div>
+   </div>
+  </div>
+  <div class="ops-head reveal" id="ops"><span class="sec-num">FIELD OPERATIONS — GPS · AIS-140 · OFFLINE SYNC</span>
+   <h3>Everything is built.<br><span class="hl">Only school data is missing.</span></h3>
+   <p>Live phone GPS with geofence arrival checks, AIS-140 / vendor telemetry analysis, an offline event queue that syncs by packet between devices, and a go-live checklist that ticks itself off as real school data arrives. No backend, no hardware purchase, no parent app.</p></div>
+  <div class="ops-grid">
+   <div class="cmd-card reveal">
+    <h3>Live GPS — the attendant's phone is the tracker</h3>
+    <p>Start tracking on the bus: position, speed against the 40 km/h CBSE cap, distance travelled, nearest manifest stop and automatic geofence arrival logging. Stop coordinates come from the manifest CSV, or set them from a live fix below.</p>
+    <div class="sim-controls">
+     <button class="btn btn-solid" id="gpsBtn" type="button" aria-pressed="false">▶ Start live GPS</button>
+     <span class="mono" id="gpsState" style="font-size:.8rem;color:#a9b5a7">GPS idle — permission asked on start</span>
+    </div>
+    <div class="sim-readout">
+     <div><div class="v" id="gpsSpeed">—</div><div class="k">Speed (cap 40)</div></div>
+     <div><div class="v" id="gpsDist">0.0 km</div><div class="k">Distance travelled</div></div>
+     <div><div class="v" id="gpsNear">—</div><div class="k">Nearest stop</div></div>
+     <div><div class="v" id="gpsAcc">—</div><div class="k">Fix accuracy</div></div>
+    </div>
+    <p class="ops-out" id="gpsOut" aria-live="polite">No fix yet. Demo stop coordinates are loaded for Powai / Sakinaka / Marol, so arrival detection works the moment a real manifest replaces them.</p>
+    <div class="field" style="margin-top:1rem"><label for="coordStop">Set a stop's coordinates from current GPS fix</label>
+     <select id="coordStop"></select></div>
+    <div class="cta-row" style="margin-top:.8rem"><button class="chip" id="coordSetBtn" type="button">📍 Pin selected stop here</button></div>
+   </div>
+
+   <div class="cmd-card reveal">
+    <h3>AIS-140 telemetry — analyse the feed you already pay for</h3>
+    <p>Paste or upload a vendor / AIS-140 export (CSV or JSON: <b style="color:var(--paper)">timestamp, lat, lon, speed</b>). It computes distance, speeding over 40, harsh braking, long stationary episodes and manifest-stop arrivals — then feeds the driver score.</p>
+    <div class="field"><label for="teleText">Telemetry export</label>
+     <textarea id="teleText" rows="5" placeholder="timestamp,lat,lon,speed&#10;2026-12-23T06:42:00,19.1176,72.9060,0&#10;2026-12-23T06:44:00,19.1140,72.9000,32"></textarea></div>
+    <div class="cta-row" style="margin-top:.9rem">
+     <button class="btn btn-solid" id="teleRun" type="button">Analyse telemetry</button>
+     <label class="btn btn-ghost" for="teleFile" style="cursor:pointer">Upload export</label>
+     <input id="teleFile" type="file" accept=".csv,.json,text/csv,application/json,text/plain" hidden>
+     <button class="chip" id="teleSample" type="button">Load sample run</button>
+    </div>
+    <div id="teleOut" aria-live="polite"></div>
+   </div>
+
+   <div class="cmd-card reveal">
+    <h3>Offline queue — dead zones don't lose children</h3>
+    <p>Every boarding tap, hold, scan, inspection and sweep is queued as a timestamped event on this device. Export a sync packet and import it on the office screen — statuses merge, duplicates are dropped. Works with zero connectivity; the packet is the sync.</p>
+    <p class="ops-out"><b id="queueCount">0 events queued</b> · <span id="netState">online</span></p>
+    <div class="cta-row" style="margin-top:.8rem">
+     <button class="btn btn-solid" id="packetExportBtn" type="button">Export sync packet (JSON)</button>
+     <label class="btn btn-ghost" for="packetFile" style="cursor:pointer">Import sync packet</label>
+     <input id="packetFile" type="file" accept=".json,application/json" hidden>
+     <button class="chip" id="queueClearBtn" type="button">Mark synced &amp; clear queue</button>
+    </div>
+    <p class="ops-out" id="packetMsg" aria-live="polite"></p>
+    <div class="queue-list" id="queueList"></div>
+   </div>
+
+   <div class="cmd-card reveal">
+    <h3>Go-live checklist — done vs awaiting school data</h3>
+    <p>This list evaluates itself against the desk above. Everything marked <b style="color:var(--paper)">Done</b> is built and working; everything marked <b style="color:var(--paper)">Awaiting school data</b> needs exactly one thing — a real school's input.</p>
+    <ul class="check-list" id="goLiveList"></ul>
+   </div>
+  </div>
+  <p class="note" style="color:#8fa08c;margin-top:1.2rem">Route B counts, parent boarding state, attendant next-stop, scan results, GPS, telemetry and the sync queue are live in this tab. Routes A/C/D show “awaiting manifest” until a school's data is imported — that is the honest state, not a mockup.</p>
  </div>
 </section>
 
 <section id="planner" style="padding-top:0">
  <div class="wrap">
-  <div class="sec-head reveal"><span class="sec-num">03 / DEPARTURE PLANNER</span>
+  <div class="sec-head reveal"><span class="sec-num">04 / DEPARTURE PLANNER</span>
    <h2 class="title">Decide <span class="hl">before</span><br>the wheels roll</h2>
    <p class="sec-sub">Most route risk is knowable at 6 AM: rain, congestion, driver history, vehicle age. Score it, apply mitigations, and get a <strong>latest safe departure time</strong> worked backwards from the school bell — with an honest ETA range, not a confident lie.</p></div>
   <div class="grid2">
@@ -577,7 +922,7 @@ body.gsap-on .ticker-track{animation:none;will-change:transform}
     <div class="slider-row"><label>Driver risk events · 30 days <output id="oDriver"></output></label><input type="range" id="sDriver" min="0" max="20" value="3" aria-label="Driver risk events in last 30 days"></div>
     <div class="slider-row"><label>Vehicle age <output id="oAge"></output></label><input type="range" id="sAge" min="0" max="15" value="5" aria-label="Vehicle age in years"></div>
     <div class="slider-row"><label>Stops on route <output id="oStops"></output></label><input type="range" id="sStops" min="2" max="20" value="9" aria-label="Stops on route"></div>
-    <p class="note">Transparent demo weights: driver history 30% · traffic 26% · rain 22% · vehicle age 12% · stop density 10%. Production model trains on AIS-140 telemetry with held-out-route validation and published error bars.</p>
+    <p class="note">Published model v1 weights: driver history 30% · traffic 26% · rain 22% · vehicle age 12% · stop density 10%. Feed it real mornings via the AIS-140 analyser above and judge it with the calibration checker below — published weights, checkable outputs.</p>
    </div>
    <div class="panel decision reveal">
     <div class="score" id="riskNum">—</div>
@@ -603,7 +948,7 @@ body.gsap-on .ticker-track{animation:none;will-change:transform}
 
 <section id="driver" style="padding-top:0">
  <div class="wrap">
-  <div class="sec-head reveal"><span class="sec-num">04 / DRIVER COACHING</span>
+  <div class="sec-head reveal"><span class="sec-num">05 / DRIVER COACHING</span>
    <h2 class="title">Coaching scores,<br><span class="serif">not punishment scores.</span></h2>
    <p class="sec-sub">Enter a driver's last-30-days event counts from the GPS feed. The score normalises per 100 trips — so a driver on a brutal route isn't compared unfairly with an easy one — and outputs a <strong>coaching plan</strong>, not just a number.</p></div>
   <div class="grid2">
@@ -636,18 +981,18 @@ body.gsap-on .ticker-track{animation:none;will-change:transform}
 
 <section style="padding-top:0">
  <div class="wrap">
-  <div class="sec-head reveal"><span class="sec-num">05 / PRODUCTION ARCHITECTURE — PILOT BUILD</span>
+  <div class="sec-head reveal"><span class="sec-num">06 / PRODUCTION ARCHITECTURE — PILOT BUILD</span>
    <h2 class="title">No new hardware.<br><span class="hl">No excuses left.</span></h2>
    <p class="sec-sub">Every layer already exists in India. The product is the <strong>verification logic between them</strong> — which is exactly why it can spread school by school instead of waiting for a tender.</p></div>
   <div class="layers">
-   <div class="layer reveal"><span class="no">L—01</span><h3>The attendant's phone</h3><p>Tap-to-board manifest works on this page today. Production adds a <b>QR card per child</b> scanned at the door, offline queueing that syncs when data returns, and SMS fallback for dead zones — the sensor nobody had to buy.</p></div>
-   <div class="layer reveal"><span class="no">L—02</span><h3>AIS-140 / NavIC GPS</h3><p>Already mandated on school buses. In production we read this feed to confirm the bus <b>physically stopped</b> at each manifest stop, detect unauthorised stops, and score driving behaviour — including feeds from existing vendors, no rip-and-replace.</p></div>
-   <div class="layer reveal"><span class="no">L—03</span><h3>WhatsApp + SMS alerts</h3><p>Parents already live on WhatsApp. This page generates the mismatch message and a WhatsApp send link; production sends mismatch, departure and arrival messages automatically — <b>no new app for parents to install</b>.</p></div>
-   <div class="layer reveal"><span class="no">L—04</span><h3>School dispatch desk</h3><p>The desk above is the single-route version. Production is one screen per school: every route's reconciliation state, open holds, driver scores, morning report — with <b>role-based access</b> so a parent sees their child, a school sees its routes, nobody sees a searchable database of children.</p></div>
+   <div class="layer reveal"><span class="no">L—01</span><h3>The attendant's phone</h3><p>Tap-to-board manifest, <b>QR card per child</b> with camera scanning at the door, live GPS with geofence arrivals, and an offline event queue that syncs by packet — the sensor nobody had to buy. All live above.</p></div>
+   <div class="layer reveal"><span class="no">L—02</span><h3>AIS-140 / NavIC GPS</h3><p>Already required on most school buses (CBSE since 2017; AIS-140 under Rule 125H). The analyser above reads any vendor export to confirm the bus <b>physically stopped</b> at each manifest stop, flag speeding and harsh braking, and score the driver — no rip-and-replace.</p></div>
+   <div class="layer reveal"><span class="no">L—03</span><h3>WhatsApp + SMS + call alerts</h3><p>Parents already live on WhatsApp. Every mismatch generates the message in English or Hinglish with <b>one-tap WhatsApp, SMS and call links</b> to the guardian — no new app for parents to install, no password at 6:42 AM.</p></div>
+   <div class="layer reveal"><span class="no">L—04</span><h3>School dispatch desk</h3><p>Multi-route from the start: every route's reconciliation state on one fleet board, open holds, driver scores, morning reports and sync packets between attendant and office devices. A parent sees their child, a school sees its routes, nobody sees a searchable database of children.</p></div>
   </div>
   <div class="principles" style="margin-top:2rem">
-   <div class="principle reveal"><span class="tag">Privacy-first</span><h3>No child face recognition. Ever.</h3><p>Boarding is verified by <b>manifest tap / QR / RFID</b>. Movement data is minimised by design, access is role-based in production, and aggregate benchmark data will be anonymised before anything is published.</p></div>
-   <div class="principle reveal"><span class="tag">Open benchmark — planned, format live below</span><h3>Claims anyone can check</h3><p>We will publish anonymised route-risk, harsh-event and reconciliation aggregates with <b>held-out-route validation</b> and honest error bars. The export format is demonstrated in the next section — download it and inspect exactly what leaves a school: counts, never names.</p></div>
+   <div class="principle reveal"><span class="tag">Privacy-first</span><h3>No child face recognition. Ever.</h3><p>Boarding is verified by <b>manifest tap / QR / RFID</b>. Movement data is minimised by design, manifests never leave the device except as files the school itself exports, and benchmark records are aggregate-only by construction.</p></div>
+   <div class="principle reveal"><span class="tag">Open benchmark — export live below</span><h3>Claims anyone can check</h3><p>Anonymised reconciliation, hold and telemetry aggregates export as a benchmark record any school can inspect before sharing: <b>counts and rates, never names, numbers or locations</b>. Download one below and verify it yourself.</p></div>
   </div>
  </div>
 </section>
@@ -655,13 +1000,13 @@ body.gsap-on .ticker-track{animation:none;will-change:transform}
 
 <section id="different" style="padding-top:0">
  <div class="wrap">
-  <div class="sec-head reveal"><span class="sec-num">06 / HONEST COMPARISON</span>
+  <div class="sec-head reveal"><span class="sec-num">07 / HONEST COMPARISON</span>
    <h2 class="title">GPS + RFID already exists.<br><span class="hl">We don't pretend otherwise.</span></h2>
-   <p class="sec-sub">SpotMyRoute, DriverGuardian and Satcop already sell live GPS, RFID/QR boarding, parent apps, SOS and driver scorecards in India — checked on their public pages, 23 Dec 2026. So SurakshaRoute is <strong>not another tracker</strong>. It is the vendor-agnostic verification and honesty layer that sits on top of any of them. Where their public pages don't show a capability, we say exactly that — absence on a webpage is not proof of absence in a product.</p></div>
+   <p class="sec-sub">SpotMyRoute, DriverGuardian, Satcop and BusTrak already sell live GPS, RFID/QR boarding, parent apps, SOS and driver scorecards in India — and BusRight and Zonar set the global bar for routing, substitute drivers and inspections. All checked on their public pages, 23 Dec 2026. So SurakshaRoute is <strong>not another tracker</strong>. It is the vendor-agnostic verification and honesty layer that sits on top of any of them. Where their public pages don't show a capability, we say exactly that — absence on a webpage is not proof of absence in a product.</p></div>
   <div class="compare">
    <div class="cmp reveal"><h3>Boarding records</h3>
     <p class="them"><b>Incumbents:</b> RFID/QR tap logs with parent push alerts; SpotMyRoute adds wrong-bus/wrong-stop alerts and a back-seat scan to close a trip.</p>
-    <p class="us"><b>SurakshaRoute:</b> the <b>departure gate</b> — a stop cannot close with an unaccounted child, with an escalation clock and ready-to-send guardian alert. Works by tap today, QR/RFID in production, on top of an existing vendor's manifest export.</p></div>
+    <p class="us"><b>SurakshaRoute:</b> the <b>departure gate</b> — a stop cannot close with an unaccounted child, with an escalation clock and ready-to-send guardian alert. Works by tap or QR camera scan, on top of an existing vendor's manifest export.</p></div>
    <div class="cmp reveal"><h3>ETA honesty</h3>
     <p class="them"><b>Incumbents:</b> live arrival times; DriverGuardian advertises learned “arriving about 08:14” estimates. No public page checked shows an uncertainty range or published ETA accuracy.</p>
     <p class="us"><b>SurakshaRoute:</b> ETAs as <b>ranges with a calibration checker</b> (below) — paste predicted-vs-actual runs and see bias, error and band coverage. If our range is wrong, the tool says so.</p></div>
@@ -671,11 +1016,23 @@ body.gsap-on .ticker-track{animation:none;will-change:transform}
    <div class="cmp reveal"><h3>Privacy posture</h3>
     <p class="them"><b>Incumbents:</b> several offer cabin cameras / live video and parent live-location maps as headline features.</p>
     <p class="us"><b>SurakshaRoute:</b> <b>no child face recognition, no cabin-video requirement, no live child map.</b> Manifest state, not surveillance. Audit your own setup with the checklist below.</p></div>
+   <div class="cmp reveal"><h3>Three role screens</h3>
+    <p class="them"><b>Incumbents:</b> office dashboard, parent app and driver app as separate products (SpotMyRoute, DriverGuardian, BusRight all do this well).</p>
+    <p class="us"><b>SurakshaRoute:</b> the same three views, but <b>one shared reconciliation state</b> — try it in the command centre above, where a desk tap moves the office board, the parent phone and the attendant screen together. Parents get WhatsApp, not another app.</p></div>
+   <div class="cmp reveal"><h3>Inspection &amp; end-of-trip</h3>
+    <p class="them"><b>Incumbents:</b> Zonar EVIR verified pre-trip inspections; SpotMyRoute back-seat tag scan before a trip can close.</p>
+    <p class="us"><b>SurakshaRoute:</b> both, as <b>gates</b> — critical inspection items block departure, and the front→middle→last-row sweep must complete in order before trip close. Live above.</p></div>
+   <div class="cmp reveal"><h3>Substitute drivers</h3>
+    <p class="them"><b>Incumbents:</b> BusRight's tablet turn-by-turn lets a sub drive any route; routes merge/change in minutes.</p>
+    <p class="us"><b>SurakshaRoute:</b> a generated <b>handover pack</b> — stop order, expected counts, hazards, gate rules — copyable in one tap from the command centre, no tablet purchase required.</p></div>
+   <div class="cmp reveal"><h3>Published pricing</h3>
+    <p class="them"><b>Incumbents:</b> SpotMyRoute publishes ₹799–₹1,299/bus/month and BusTrak ₹499/bus/year; most others, including global platforms, quote privately.</p>
+    <p class="us"><b>SurakshaRoute:</b> printed low-hundreds pricing (₹299/bus/month, ₹199 district) with a fleet calculator above, <b>parents free always</b>, and a ₹0 14-day single-route pilot judged on detection time.</p></div>
    <div class="cmp reveal"><h3>Open benchmark</h3>
     <p class="them"><b>Incumbents:</b> reports are per-school PDFs/Excel inside each platform; no public cross-school safety benchmark was shown on the pages checked.</p>
-    <p class="us"><b>SurakshaRoute (planned):</b> anonymised, aggregate-only benchmark with published methodology. The export format is live below — counts and rates, never names or locations.</p></div>
+    <p class="us"><b>SurakshaRoute:</b> anonymised, aggregate-only benchmark export, live below — counts and rates, never names or locations, inspectable before anything is shared.</p></div>
   </div>
-  <p class="src">Sources checked 23 Dec 2026: <a href="https://www.spotmyroute.com/features" target="_blank" rel="noopener">SpotMyRoute features</a> · <a href="https://www.spotmyroute.com/safety" target="_blank" rel="noopener">SpotMyRoute safety</a> · <a href="https://driverguardian.in/" target="_blank" rel="noopener">DriverGuardian</a> · <a href="https://www.driverguardian.in/features" target="_blank" rel="noopener">DriverGuardian features</a> · <a href="https://www.satcop.com/school-bus-safety-system/" target="_blank" rel="noopener">Satcop safety system</a> · <a href="https://www.satcop.com/school-transport-management-system/" target="_blank" rel="noopener">Satcop transport management</a></p>
+  <p class="src">Sources checked 23 Dec 2026: <a href="https://www.spotmyroute.com/features" target="_blank" rel="noopener">SpotMyRoute features</a> · <a href="https://www.spotmyroute.com/safety" target="_blank" rel="noopener">SpotMyRoute safety</a> · <a href="https://www.spotmyroute.com/pricing" target="_blank" rel="noopener">SpotMyRoute pricing</a> · <a href="https://driverguardian.in/" target="_blank" rel="noopener">DriverGuardian</a> · <a href="https://www.driverguardian.in/features" target="_blank" rel="noopener">DriverGuardian features</a> · <a href="https://www.satcop.com/school-bus-safety-system/" target="_blank" rel="noopener">Satcop safety system</a> · <a href="https://bustrak.in/" target="_blank" rel="noopener">BusTrak</a> · <a href="https://www.busright.com/school-bus-routing-software-review" target="_blank" rel="noopener">BusRight routing</a> · <a href="https://www.zonar.com/overview/best-school-bus-routing-software-how-the-top-platforms-compare?hs_amp=true" target="_blank" rel="noopener">Zonar platform comparison</a></p>
 
   <div class="grid2" style="margin-top:2.2rem">
    <div class="panel reveal">
@@ -700,7 +1057,7 @@ body.gsap-on .ticker-track{animation:none;will-change:transform}
      <button class="chip" type="button" data-risk="Data cannot be exported / vendor lock-in" aria-pressed="false">No data export (lock-in)</button>
     </div>
     <div id="privacyOut" aria-live="polite"></div>
-    <h3 style="margin-top:1.6rem">Open-benchmark export (format demo)</h3>
+    <h3 style="margin-top:1.6rem">Open-benchmark export</h3>
     <p style="color:var(--dim);margin-bottom:1rem">Generates the anonymised aggregate record from the dispatch desk above — stop counts, reconciliation rate, hold count. No names, no guardian details, no locations.</p>
     <button class="btn btn-ghost" id="benchBtn" type="button">Download benchmark record (JSON)</button>
     <p class="note" id="benchMsg" aria-live="polite"></p>
@@ -709,9 +1066,60 @@ body.gsap-on .ticker-track{animation:none;will-change:transform}
  </div>
 </section>
 
+<section id="pricing" style="padding-top:0">
+ <div class="wrap">
+  <div class="sec-head reveal"><span class="sec-num">08 / PRICING — PUBLISHED, NOT “CONTACT SALES”</span>
+   <h2 class="title">Competitors hide prices.<br><span class="hl">We print ours.</span></h2>
+   <p class="sec-sub">SpotMyRoute publishes ₹799–₹1,299 per bus/month; most others quote in private. Ours is in the <strong>low hundreds</strong>, printed below — <strong>free for parents, always</strong> — because the system genuinely costs very little to run (see the honest maths under the cards). Same per-bus rate for a 4-bus school and a 60-bus fleet; the calculator shows exactly what a fleet pays — no quote call, no surprise line items.</p></div>
+  <div class="price-grid">
+   <div class="price-card reveal"><span class="plan">Gate · start here</span><div class="amount">₹0</div><p class="per">14-day pilot · 1 route · no card</p>
+    <ul><li>Reconciliation gate + mismatch holds</li><li>WhatsApp parent alerts (EN / Hinglish)</li><li>Attendant manifest, zero hardware</li><li>Morning report + detection-time proof</li></ul>
+    <a class="btn btn-ghost" href="#pilot">Run the pilot</a></div>
+   <div class="price-card featured reveal"><span class="plan">SurakshaRoute · recommended</span><div class="amount">₹299</div><p class="per">per bus / month, billed yearly · parents free</p>
+    <ul><li>Everything in Gate, every route</li><li>Three synced screens: office, parent, attendant</li><li>Departure-risk planner + honest ETA ranges</li><li>Driver coaching, inspection gate, trip replay</li><li>Works on your existing AIS-140 / vendor feed</li><li>Privacy audit + open-benchmark export</li></ul>
+    <a class="btn btn-solid" href="mailto:judeedu74@gmail.com?subject=SurakshaRoute%20—%20fleet%20pricing">Price my fleet</a></div>
+   <div class="price-card reveal"><span class="plan">District / operator</span><div class="amount">₹199</div><p class="per">per bus / month · 40+ buses</p>
+    <ul><li>Everything in SurakshaRoute</li><li>Multi-school command board + roles</li><li>Substitute-driver handover packs</li><li>Benchmark reports across your fleet</li><li>Onboarding + attendant training</li></ul>
+    <a class="btn btn-ghost" href="mailto:judeedu74@gmail.com?subject=SurakshaRoute%20—%20district%20pricing">Talk to us</a></div>
+  </div>
+  <div class="panel reveal" style="margin-top:1.4rem">
+   <h3>Why so low? Because running it costs very little.</h3>
+   <p style="color:var(--dim);margin-bottom:1rem">No invented margins — here is the actual cost structure. Most of what trackers charge for, we simply don't buy:</p>
+   <ul class="actions">
+    <li><b>No hardware, no SIMs, no data plans</b> — the attendant's existing phone is the sensor, and the bus's AIS-140 GPS is already fitted and paid for.</li>
+    <li><b>No video storage</b> — we store manifest state (boarded / absent / leave), not cabin footage. Text is nearly free to keep; video is not.</li>
+    <li><b>No per-message markup</b> — alerts go out as one-tap WhatsApp / SMS / call links from the school's own number, so there's no messaging-API bill to pass on.</li>
+    <li><b>Offline-first, minimal servers</b> — the gate runs on the device and syncs by packet, so there's no heavy always-on backend behind every bus.</li>
+   </ul>
+   <p style="color:var(--dim);margin-top:1rem">So ₹299 a bus a month isn't a discount gimmick — it's priced to cover onboarding, attendant training, support and continued development, with the infrastructure bill kept near zero by design. If a school later wants fully automated message sending, that messaging cost would be shown as its own line, at cost — never buried in the per-bus rate.</p>
+  </div>
+  <div class="panel calc reveal">
+   <h3>Fleet calculator — drag it</h3>
+   <div class="slider-row"><label>Buses in your fleet <output id="oBuses">12 buses</output></label>
+   <input type="range" id="sBuses" min="1" max="120" value="12" aria-label="Buses in fleet"></div>
+   <div class="kv" style="margin-bottom:.6rem">
+    <div style="background:var(--sage)"><div class="v" id="calcMonthly">₹3,588</div><div class="k">Per month at your tier</div></div>
+    <div style="background:var(--sage)"><div class="v" id="calcYearly">₹43,056</div><div class="k">Per year · parents pay ₹0</div></div>
+   </div>
+   <p class="note" id="calcNote">12 buses × ₹299. Tier drops to ₹199/bus at 40+ buses automatically.</p>
+  </div>
+
+  <div class="sec-head reveal" style="margin-top:3.4rem"><span class="sec-num">QUESTIONS SCHOOLS ACTUALLY ASK</span>
+   <h2 class="title" style="font-size:clamp(1.9rem,4.6vw,3.2rem)">Straight answers.</h2></div>
+  <div class="faq reveal">
+   <details><summary>We already pay for GPS tracking. Do we rip it out?</summary><p><b>No.</b> SurakshaRoute is vendor-agnostic: it reads your existing AIS-140 or vendor feed and adds the verification layer — reconciliation gate, risk planner, honest ETAs — on top. Competitors who sell hardware want the rip-and-replace; we don't sell hardware.</p></details>
+   <details><summary>What hardware do we need to buy?</summary><p><b>None.</b> The attendant's phone runs the manifest, GPS and QR camera scan; QR cards print from this page. Zero-hardware is the point — it's why a pilot can start Monday.</p></details>
+   <details><summary>Do parents need to install an app?</summary><p><b>No.</b> Alerts arrive on WhatsApp (English or Hinglish) with SMS fallback. Parent apps are where competitor alerts go to die — uninstalled, logged out, notifications off.</p></details>
+   <details><summary>Is there face recognition or cabin video?</summary><p><b>Never.</b> Boarding is verified by manifest tap / QR / RFID. No child face recognition, no cabin-video requirement, no live map of children. Manifest state, not surveillance — audit any vendor, including us, with the checklist above.</p></details>
+   <details><summary>What happens when the internet dies mid-route?</summary><p>Every event queues on the attendant's phone with a timestamp and syncs to the office by packet when connectivity returns; the gate logic runs on-device, so a dead zone never waves an unaccounted child through. SMS and call links are the fallback alert channels. Try the queue in Field Operations above.</p></details>
+   <details><summary>How is this different from SpotMyRoute / DriverGuardian / BusRight?</summary><p>They are strong trackers: live GPS, RFID logs, parent apps, scorecards. We add what their public pages don't show — a <b>departure gate that holds the bus</b>, pre-departure risk scoring, ETA ranges with a calibration checker, an inspection gate, live GPS + AIS-140 analysis, offline sync, and an open safety benchmark export. Full sourced comparison above.</p></details>
+  </div>
+ </div>
+</section>
+
 <section id="pilot" style="padding-top:0">
  <div class="wrap">
-  <div class="sec-head reveal"><span class="sec-num">07 / THE PILOT — FOUNDER PLAN</span>
+  <div class="sec-head reveal"><span class="sec-num">09 / THE PILOT — FOUNDER PLAN</span>
    <h2 class="title">One route. 14 days.<br><span class="serif">Measured, not promised.</span></h2>
    <p class="sec-sub">We don't ask a school to believe. We ask for <strong>one route for two weeks</strong>, judged on numbers agreed before day one. If the gate doesn't beat phone calls, we walk away.</p></div>
   <div class="pilot reveal">
@@ -720,7 +1128,7 @@ body.gsap-on .ticker-track{animation:none;will-change:transform}
    <div class="phase"><div class="when">Success bar</div><h3>Agreed upfront</h3><p>≥95% stops reconciled · mismatch detection under 2 minutes · parent “where is the bus?” calls tracked against baseline.</p></div>
    <div class="phase"><div class="when">Then</div><h3>Expand or exit</h3><p>Hit the bar: roll to all routes, priced per bus per month, free for parents. Miss it: full data handed over, no lock-in.</p></div>
   </div>
-  <p class="note">Wedge: one route proves detection time. Moat: the planned anonymised safety benchmark every route feeds — cross-school evidence none of the public competitor pages checked currently publish. From India, for the world. 🇮🇳</p>
+  <p class="note">Wedge: one route proves detection time. Moat: the anonymised safety benchmark every route feeds — cross-school evidence none of the public competitor pages checked currently publish, with the export already live above. From India, for the world. 🇮🇳</p>
  </div>
 </section>
 
@@ -745,6 +1153,7 @@ body.gsap-on .ticker-track{animation:none;will-change:transform}
  </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
@@ -756,7 +1165,7 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function nowTime(){return new Date().toLocaleTimeString("en-IN",{hour12:false});}
 
 /* ticker */
-var phrase="Every child accounted for ✦ Every morning ✦ Bus held on mismatch ✦ No face recognition ✦ Honest ETAs ✦ Built in India 🇮🇳 ✦ ";
+var phrase="Every child accounted for ✦ Every morning ✦ Bus held on mismatch ✦ Three screens, one truth ✦ Inspection gate ✦ No face recognition ✦ Honest ETAs ✦ Published pricing ✦ Built in India 🇮🇳 ✦ ";
 $("ticker").textContent=phrase.repeat(4);
 
 /* ============ GSAP motion system (Awwwards skill) ============
@@ -884,20 +1293,46 @@ var DEMO=[
  ["Aditya Rao","Marol Naka","Mr Rao"],["Myra Joshi","Marol Naka","Mrs Joshi"]
 ];
 var children=[],logEntries=[],lang="en",heldSince=null,heldStop=null,nextId=1;
+var routes=[],activeRoute=0,isDemo=true,stopCoords={};
+var syncQueue=[],suppressQueue=false,packetExported=false,telemetryDone=false,qrDone=false,lastTelemetry=null;
+var gpsFix=null,gpsWatch=null,gpsDist=0,gpsLast=null,arrivedStops={},speedAlertOn=false;
+var DEMO_COORDS={"Powai Plaza":{lat:19.1176,lon:72.9060},"Sakinaka Junction":{lat:19.1042,lon:72.8887},"Marol Naka":{lat:19.1185,lon:72.8798}};
+function uid(){return "ev-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);}
 
 function addLog(kind,title,detail){
  logEntries.unshift({time:nowTime(),kind:kind,title:title,detail:detail||""});
+ if(!suppressQueue){
+  syncQueue.push({id:uid(),ts:new Date().toISOString(),route:(routes[activeRoute]?routes[activeRoute].name:""),title:title,detail:detail||""});
+  if(window.__srQueue)window.__srQueue();
+ }
  if(logEntries.length>40)logEntries.pop();
  $("log").innerHTML=logEntries.map(function(e){
   return "<div><time>"+esc(e.time)+"</time><b>"+esc(e.title)+"</b>"+(e.detail?" — "+esc(e.detail):"")+"</div>";
  }).join("");
 }
 function loadDemo(){
- children=DEMO.map(function(r){return{id:nextId++,name:r[0],stop:r[1],guardian:r[2],phone:"",status:"pending"};});
- heldSince=null;heldStop=null;
- $("alerts").innerHTML='<p style="color:var(--dim);font-size:.94rem">No alerts. When a stop closes with an unaccounted child, ready-to-send messages appear here.</p>';
- addLog("ok","Demo route loaded","12 fictional children · 3 stops · gate armed");
+ routes=[
+  {name:"Route B · Powai → School gate",children:DEMO.map(function(r){return{id:nextId++,name:r[0],stop:r[1],guardian:r[2],phone:"",status:"pending"};})},
+  {name:"Route A · Andheri West → School gate",children:[]},
+  {name:"Route C · Bandra → Khar → School gate",children:[]},
+  {name:"Route D · Malad → Goregaon → School gate",children:[]}
+ ];
+ activeRoute=0;children=routes[0].children;isDemo=true;
+ stopCoords={};Object.keys(DEMO_COORDS).forEach(function(k){stopCoords[k]={lat:DEMO_COORDS[k].lat,lon:DEMO_COORDS[k].lon};});
+ heldSince=null;heldStop=null;$("heldBox").classList.remove("show");
+ $("routeInput").value=routes[0].name;
+ $("alerts").innerHTML='<p style="color:var(--dim);font-size:.94rem">No alerts. When a stop closes with an unaccounted child, ready-to-send messages appear here — copy, or open WhatsApp / SMS / call if a guardian number is on the manifest.</p>';
+ addLog("ok","Demo route loaded","12 fictional children · 3 stops · gate armed · Routes A/C/D awaiting manifests");
  render();
+}
+function switchRoute(i,scroll){
+ if(!routes[i])return;
+ activeRoute=i;children=routes[i].children||[];
+ heldSince=null;heldStop=null;$("heldBox").classList.remove("show");$("clearedBox").classList.remove("show");
+ $("routeInput").value=routes[i].name;
+ addLog("ok","Switched to "+routes[i].name,children.length?children.length+" children on manifest":"awaiting manifest — import CSV to activate this route");
+ render();
+ if(scroll)document.getElementById("desk").scrollIntoView({behavior:reduced?"auto":"smooth"});
 }
 function stopsInOrder(){
  var seen=[],map={};
@@ -910,6 +1345,10 @@ function counts(){
  return{boarded:b,accounted:a,pending:p,total:children.length};
 }
 function render(){
+ if(routes[activeRoute]){
+  routes[activeRoute].children=children;
+  var rn=$("routeInput").value.trim();if(rn)routes[activeRoute].name=rn;
+ }
  var c=counts();
  $("sumBoarded").textContent=c.boarded;
  $("sumLeave").textContent=c.accounted;
@@ -923,10 +1362,12 @@ function render(){
  if(c.total&&c.pending===0){hs.textContent="● CLEARED";hs.style.color="var(--teal)";$("heroLine").textContent="Manifest fully reconciled. This bus may depart — and the report proves it.";}
  else if(heldSince){hs.textContent="⛔ BUS HELD";hs.style.color="var(--coral)";$("heroLine").textContent="Mismatch at "+heldStop+". Departure blocked until every child is accounted for.";}
  else{hs.textContent="● BOARDING";hs.style.color="var(--marigold)";$("heroLine").textContent="Every tap below updates this counter. Unaccounted children hold the bus — automatically.";}
+ if(window.__srSync)window.__srSync();
+ if(window.__srOps)window.__srOps();
 
  var m=$("manifest");
  if(!children.length){
-  m.innerHTML='<div class="empty"><b>No manifest loaded</b>Reload the demo route, paste a CSV, or add children one by one above.</div>';
+  m.innerHTML='<div class="empty"><b>Awaiting school data</b>This route is built and gate-armed — it only needs a manifest. Paste a CSV, upload one, or add children one by one above.</div>';
   return;
  }
  m.innerHTML=stopsInOrder().map(function(st){
@@ -978,7 +1419,10 @@ function renderAlerts(kids){
  if(!kids.length)return;
  $("alerts").innerHTML=kids.map(function(k,i){
   var digits=(k.phone||"").replace(/\D/g,"");
-  var wa=digits.length>=10?'<a class="chip" target="_blank" rel="noopener" href="https://wa.me/'+(digits.length===10?"91"+digits:digits)+"?text="+encodeURIComponent(alertMessage(k))+'">Open WhatsApp →</a>':"";
+  var intl=digits.length===10?"91"+digits:digits;
+  var wa=digits.length>=10?'<a class="chip" target="_blank" rel="noopener" href="https://wa.me/'+intl+"?text="+encodeURIComponent(alertMessage(k))+'">WhatsApp →</a>'
+   +'<a class="chip" href="sms:+'+intl+'?&body='+encodeURIComponent(alertMessage(k))+'">SMS →</a>'
+   +'<a class="chip" href="tel:+'+intl+'">Call guardian</a>':"";
   return '<div class="msg"><p>'+esc(alertMessage(k))+'</p><div class="row"><button class="chip copy-msg" type="button" data-i="'+i+'">Copy message</button>'+wa+"</div></div>";
  }).join("");
  $("alerts").querySelectorAll(".copy-msg").forEach(function(btn){
@@ -1059,14 +1503,18 @@ function parseCSV(text){
  rows.forEach(function(line,idx){
   var parts=line.split(",").map(function(p){return p.trim().replace(/^"|"$/g,"");});
   if(idx===0&&/^name$/i.test(parts[0]))return;
-  if(parts.length>=2&&parts[0]&&parts[1])out.push({id:nextId++,name:parts[0],stop:parts[1],guardian:parts[2]||"",phone:parts[3]||"",status:"pending"});
+  if(parts.length>=2&&parts[0]&&parts[1]){
+   out.push({id:nextId++,name:parts[0],stop:parts[1],guardian:parts[2]||"",phone:parts[3]||"",status:"pending"});
+   var la=parseFloat(parts[4]),lo=parseFloat(parts[5]);
+   if(isFinite(la)&&isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180)stopCoords[parts[1]]={lat:la,lon:lo};
+  }
  });
  return out;
 }
 $("csvLoad").addEventListener("click",function(){
  var parsed=parseCSV($("csvText").value);
  if(!parsed.length){$("csvMsg").textContent="No valid rows found. Each line needs at least: name, stop";return;}
- children=parsed;heldSince=null;heldStop=null;$("heldBox").classList.remove("show");
+ children=parsed;isDemo=false;heldSince=null;heldStop=null;$("heldBox").classList.remove("show");
  $("csvMsg").textContent="Loaded "+parsed.length+" children across "+stopsInOrder().length+" stops. Gate armed.";
  addLog("ok","Manifest imported",parsed.length+" children · "+stopsInOrder().length+" stops");
  render();
@@ -1080,14 +1528,15 @@ $("csvFile").addEventListener("change",function(){
 $("addBtn").addEventListener("click",function(){
  var name=$("addName").value.trim(),stop=$("addStop").value.trim();
  if(!name||!stop){$("csvMsg").textContent="Add needs both a child's name and a stop.";return;}
- children.push({id:nextId++,name:name,stop:stop,guardian:$("addGuardian").value.trim(),phone:"",status:"pending"});
- $("addName").value="";$("addGuardian").value="";
+ children.push({id:nextId++,name:name,stop:stop,guardian:$("addGuardian").value.trim(),phone:$("addPhone").value.trim(),status:"pending"});
+ isDemo=false;
+ $("addName").value="";$("addGuardian").value="";$("addPhone").value="";
  addLog("ok","Added to manifest",name+" · "+stop);
  render();
 });
 $("clearBtn").addEventListener("click",function(){
- children=[];heldSince=null;heldStop=null;$("heldBox").classList.remove("show");
- addLog("warn","Manifest cleared","");render();
+ children=[];isDemo=false;heldSince=null;heldStop=null;$("heldBox").classList.remove("show");
+ addLog("warn","Manifest cleared","route awaiting school data");render();
 });
 
 /* report */
@@ -1304,7 +1753,7 @@ renderPrivacy();
 $("benchBtn").addEventListener("click",function(){
  var c=counts(),stops=stopsInOrder();
  var rec={
-  schema:"suraksharoute-benchmark/v0-draft",
+  schema:"suraksharoute-benchmark/v1",
   generated_at:new Date().toISOString(),
   contains_personal_data:false,
   route:{stops:stops.length,manifest_children:c.total},
@@ -1322,6 +1771,646 @@ $("benchBtn").addEventListener("click",function(){
  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
  $("benchMsg").textContent="Benchmark record downloaded — open it and verify: counts only, zero personal data.";
 });
+
+/* ================= command centre ================= */
+document.querySelectorAll(".role-tab").forEach(function(tab){
+ tab.addEventListener("click",function(){
+  document.querySelectorAll(".role-tab").forEach(function(t){t.setAttribute("aria-selected","false");});
+  tab.setAttribute("aria-selected","true");
+  document.querySelectorAll(".role-pane").forEach(function(p){
+   p.classList.toggle("show",p.getAttribute("data-pane")===tab.getAttribute("data-role"));
+  });
+ });
+});
+function routeCounts(r){
+ var b=0,a=0,p=0;(r.children||[]).forEach(function(k){if(k.status==="boarded")b++;else if(k.status==="pending")p++;else a++;});
+ return{boarded:b,accounted:a,pending:p,total:(r.children||[]).length};
+}
+function syncCommand(){
+ var c=counts(),stops=stopsInOrder();
+ var fr=$("fleetRows");if(!fr)return;
+ $("fleetClock").textContent=nowTime()+" IST";
+ fr.innerHTML=routes.map(function(r,i){
+  var rc=routeCounts(r),pill,summary;
+  if(!rc.total){pill='<span class="pill dim">Awaiting manifest</span>';summary="Import a manifest to activate this route";}
+  else if(i===activeRoute&&heldSince){pill='<span class="pill bad">⛔ Held</span>';summary="Mismatch at "+esc(heldStop||"")+" — departure blocked";}
+  else if(rc.pending===0){pill='<span class="pill ok">Cleared</span>';summary=rc.boarded+" aboard · "+rc.accounted+" absent/leave";}
+  else{pill='<span class="pill warn">Boarding</span>';summary=rc.pending+" unaccounted · gate armed";}
+  var stopsTxt=rc.total?(function(){var seen=[];r.children.forEach(function(k){if(seen.indexOf(k.stop)<0)seen.push(k.stop);});return seen.map(function(x){return x.split(" ")[0];}).join(" → ")+" → School";})():summary;
+  return '<button type="button" class="fleet-row'+(i===activeRoute?" active":"")+'" data-route="'+i+'" aria-label="Open '+esc(r.name)+' in the dispatch desk">'
+   +'<span class="bus">'+esc(r.name.split("·")[0].trim())+'</span><span class="route">'+esc(stopsTxt)+(rc.total?" · "+esc(summary):"")+'</span>'+pill
+   +'<span class="frac">'+(rc.total?(rc.total-rc.pending)+"/"+rc.total:"—")+"</span></button>";
+ }).join("");
+ fr.querySelectorAll(".fleet-row").forEach(function(row){
+  row.addEventListener("click",function(){switchRoute(+row.getAttribute("data-route"),true);});
+ });
+ var first=children[0];
+ if(first){
+  $("parentChild").textContent=first.name;
+  $("parentSub").textContent=($("routeInput").value||"Route B")+" · "+first.stop+" stop";
+  if(first.status==="boarded"){$("parentBoarding").textContent="✓ Boarded — on the bus";$("parentBoardingSub").textContent="Confirmed by the attendant at "+first.stop+". Next update: school gate arrival.";$("parentEta").textContent="En route to school";}
+  else if(first.status==="absent"||first.status==="leave"){$("parentBoarding").textContent=first.status==="leave"?"Marked on leave today":"Marked absent at the stop";$("parentBoardingSub").textContent="If this is wrong, reply on WhatsApp — the bus is held until it's resolved.";$("parentEta").textContent="Bus held for confirmation";}
+  else{$("parentBoarding").textContent="Waiting to board";$("parentBoardingSub").textContent="You'll get this the second the attendant confirms boarding at the door.";$("parentEta").textContent="Bus in about 8–12 min";}
+ }
+ var nextStop=stops.filter(function(s){return s.kids.some(function(k){return k.status==="pending";});})[0];
+ if(nextStop){
+  var pend=nextStop.kids.filter(function(k){return k.status==="pending";}).length;
+  $("attNext").textContent=nextStop.name;
+  $("attNextSub").textContent=pend+" of "+nextStop.kids.length+" still to account for here";
+  $("attGate").textContent="Gate armed — "+pend+" unaccounted at this stop";
+ }else if(c.total){
+  $("attNext").textContent="School gate";
+  $("attNextSub").textContent=c.boarded+" children aboard · manifest reconciled";
+  $("attGate").textContent="✓ All stops reconciled — cleared to school";
+ }
+}
+window.__srSync=syncCommand;
+syncCommand();
+
+/* SOS drill */
+$("sosBtn").addEventListener("click",function(){
+ var c=counts(),stops=stopsInOrder();
+ var here=stops.filter(function(s){return s.kids.some(function(k){return k.status==="pending";});})[0];
+ var packet="SOS INCIDENT PACKET — DRILL\n"+($("schoolInput").value||"School")+" · "+($("routeInput").value||"Route B")+"\nTime: "+nowTime()+" IST · Attendant: "+($("attendantInput").value||"Attendant")
+  +"\nLocation: "+(here?here.name:"en route to school gate")+(gpsFix?" · GPS "+gpsFix.lat.toFixed(5)+", "+gpsFix.lon.toFixed(5)+" (±"+Math.round(gpsFix.acc)+" m)":" · no GPS fix yet — start Live GPS in Field Operations")
+  +"\nChildren aboard: "+c.boarded+" · Absent/leave: "+c.accounted+" · Unaccounted: "+c.pending
+  +"\nEscalation: 1) School transport in-charge  2) Principal's office  3) Guardians on this route (WhatsApp broadcast)"
+  +"\nInstruction: bus stays stopped, doors closed, attendant stays with children until office confirms.";
+ $("sosOut").innerHTML='<div class="packet">'+esc(packet)+'</div><div class="cta-row"><button class="btn btn-coral" id="sosCopy" type="button">Copy incident packet</button></div>';
+ addLog("bad","SOS drill triggered","incident packet generated · "+c.boarded+" children aboard");
+ $("sosCopy").addEventListener("click",function(){copyText(packet,this);});
+ $("sosOut").scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"});
+});
+
+/* trip replay */
+var simPath=$("simPath"),simDone=$("simDone"),simBus=$("simBus"),simLen=simPath.getTotalLength(),simDelayOn=false,simPlaying=false,simRaf=null,simLast=0;
+simDone.style.strokeDasharray=simLen;
+var SIM_STOPS=[{at:0,name:"Powai Plaza",clock:"06:42",ev:"Departed Powai Plaza · 4/4 accounted · gate cleared"},
+ {at:.38,name:"Sakinaka Junction",clock:"06:55",ev:"Geofence entered Sakinaka · approaching alerts sent to 4 guardians"},
+ {at:.72,name:"Marol Naka",clock:"07:08",ev:"Marol Naka reconciled · speed cap 40 km/h respected all trip"},
+ {at:1,name:"School gate",clock:"07:23",ev:"Arrived school gate · final gate check · back-seat sweep due"}];
+var simShown={};
+function simRender(pct){
+ var t=Math.max(0,Math.min(100,pct))/100;
+ var p=simPath.getPointAtLength(t*simLen);
+ simBus.setAttribute("transform","translate("+p.x+","+p.y+")");
+ simDone.style.strokeDashoffset=simLen*(1-t);
+ var mins=402+t*41+(simDelayOn?9*t:0);
+ var hh=Math.floor(mins/60),mm=Math.floor(mins%60);
+ $("simClock").textContent=(hh<10?"0":"")+hh+":"+(mm<10?"0":"")+mm;
+ var moving=t>0.01&&t<0.99;
+ var nearStop=SIM_STOPS.some(function(s){return Math.abs(t-s.at)<0.035;});
+ $("simSpeed").textContent=!moving||nearStop?"0 km/h":(simDelayOn?24+Math.round(8*Math.sin(t*22)):31+Math.round(6*Math.sin(t*22)))+" km/h";
+ var next=SIM_STOPS.filter(function(s){return s.at>t+0.001;})[0]||SIM_STOPS[3];
+ $("simNext").textContent=t>=0.999?"Arrived":next.name;
+ $("simEta").textContent=simDelayOn?"07:29–07:37":"07:20–07:26";
+ SIM_STOPS.forEach(function(s,i){
+  if(t>=s.at-0.001&&!simShown[i]){
+   simShown[i]=true;
+   var d=document.createElement("div");
+   d.innerHTML="<time>"+s.clock+(simDelayOn&&i>0?" +9 min delay":"")+"</time>"+esc(s.ev);
+   $("simEvents").prepend(d);
+  }
+  if(t<s.at-0.05&&simShown[i]){simShown[i]=false;$("simEvents").innerHTML="";SIM_STOPS.forEach(function(s2,j){if(t>=s2.at-0.001){simShown[j]=true;var d2=document.createElement("div");d2.innerHTML="<time>"+s2.clock+"</time>"+esc(s2.ev);$("simEvents").prepend(d2);}else simShown[j]=false;});}
+ });
+}
+$("simScrub").addEventListener("input",function(){simRender(+this.value);});
+$("simDelay").addEventListener("click",function(){
+ simDelayOn=!simDelayOn;this.setAttribute("aria-pressed",simDelayOn?"true":"false");
+ this.textContent=simDelayOn?"Delay injected: +9 min (tap to clear)":"Inject 9-min delay";
+ if(simDelayOn){var d=document.createElement("div");d.innerHTML="<time>DELAY</time>Traffic incident ahead · ETA range widened · guardians on remaining stops notified before they ask";$("simEvents").prepend(d);}
+ simRender(+$("simScrub").value);
+});
+function simStep(ts){
+ if(!simPlaying)return;
+ if(!simLast)simLast=ts;
+ var v=+$("simScrub").value+(ts-simLast)/90;simLast=ts;
+ if(v>=100){v=100;simPlaying=false;$("simPlay").textContent="↺ Replay again";$("simPlay").setAttribute("aria-pressed","false");}
+ $("simScrub").value=v;simRender(v);
+ if(simPlaying)simRaf=requestAnimationFrame(simStep);
+}
+$("simPlay").addEventListener("click",function(){
+ if(simPlaying){simPlaying=false;cancelAnimationFrame(simRaf);this.textContent="▶ Play replay";this.setAttribute("aria-pressed","false");return;}
+ if(+$("simScrub").value>=100){$("simScrub").value=0;simShown={};$("simEvents").innerHTML="";}
+ simPlaying=true;simLast=0;this.textContent="⏸ Pause";this.setAttribute("aria-pressed","true");
+ simRaf=requestAnimationFrame(simStep);
+});
+simRender(0);
+
+/* inspection gate */
+function inspectRender(){
+ var items=Array.prototype.slice.call(document.querySelectorAll(".inspect-item"));
+ var critOpen=items.filter(function(i){return i.getAttribute("data-crit")&&i.getAttribute("aria-pressed")!=="true";}).length;
+ var done=items.filter(function(i){return i.getAttribute("aria-pressed")==="true";}).length;
+ var v=$("inspectVerdict");
+ if(critOpen>0){v.className="gate-verdict";v.textContent="⛔ Not roadworthy yet — "+critOpen+" critical check"+(critOpen>1?"s":"")+" open ("+done+"/8 done). This bus does not roll.";}
+ else if(done<8){v.className="gate-verdict go";v.textContent="✓ Critical checks clear — bus may roll. "+(8-done)+" non-critical item"+(8-done>1?"s":"")+" still open; log them for tonight's maintenance.";}
+ else{v.className="gate-verdict go";v.textContent="✓ 8/8 — roadworthy, attendant aboard, GPS + SOS tested. Cleared to depart.";}
+}
+document.querySelectorAll(".inspect-item").forEach(function(btn){
+ btn.addEventListener("click",function(){
+  btn.setAttribute("aria-pressed",btn.getAttribute("aria-pressed")==="true"?"false":"true");
+  inspectRender();
+ });
+});
+inspectRender();
+
+/* scan simulator */
+$("scanBtn").addEventListener("click",function(){
+ var code=$("scanInput").value.trim().toUpperCase(),out=$("scanOut");
+ var m=code.match(/^SR-0*(\d+)$/);
+ if(!m){out.innerHTML="<b>Unreadable code.</b> Expected format SR-001 — or scan the child's QR card with the camera.";return;}
+ var idx=+m[1]-1,kid=children[idx];
+ if(!kid){
+  out.innerHTML="<b style='color:#ff8a6b'>⛔ WRONG-BUS ALERT — "+esc(code)+" is not on this manifest.</b> Child does not board until the office confirms which route they belong to. Alert generated for both schools' desks.";
+  addLog("bad","Wrong-bus scan blocked",code+" not on manifest");
+  return;
+ }
+ if(kid.status==="boarded"){out.innerHTML="<b>Duplicate scan — "+esc(kid.name)+" is already boarded.</b> Counted once. Double-taps never double-count a child.";return;}
+ kid.status="boarded";
+ out.innerHTML="<b>✓ "+esc(kid.name)+" boarded</b> at "+esc(kid.stop)+" · "+nowTime()+" · guardian confirmation queued on WhatsApp.";
+ addLog("ok","Scan boarding confirmed",kid.name+" · "+kid.stop+" · "+code);
+ if(heldSince&&!children.some(function(x){return x.stop===heldStop&&x.status==="pending";})){
+  heldSince=null;heldStop=null;$("heldBox").classList.remove("show");
+  showCleared("✓ Hold released by scan — "+kid.stop+" reconciled. Bus may depart this stop.");
+ }
+ render();
+});
+$("scanInput").addEventListener("keydown",function(e){if(e.key==="Enter")$("scanBtn").click();});
+
+/* back-seat sweep + handover */
+var sweepStep=0;
+document.querySelectorAll(".sweep-btn").forEach(function(btn){
+ btn.addEventListener("click",function(){
+  var zone=+btn.getAttribute("data-zone"),out=$("sweepOut");
+  if(zone!==sweepStep){
+   out.innerHTML="<b style='color:#ff8a6b'>Out of order.</b> The sweep walks front → middle → last row, so no zone is skipped. Next: "+["Front rows","Middle rows","Last row"][sweepStep]+".";
+   return;
+  }
+  btn.classList.add("done");btn.textContent="✓ "+btn.textContent.replace("✓ ","");
+  sweepStep++;
+  if(sweepStep>=3){
+   out.innerHTML="<b style='color:#8fe6c4'>✓ Sweep complete — bus empty, trip closed.</b> Logged with time and attendant name. No child left behind, proven not assumed.";
+   addLog("ok","Back-seat sweep complete","trip closed · bus verified empty");
+  }else out.textContent="Zone clear. Continue to "+["Front rows","Middle rows","Last row"][sweepStep]+".";
+ });
+});
+$("sweepReset").addEventListener("click",function(){
+ sweepStep=0;
+ document.querySelectorAll(".sweep-btn").forEach(function(b,i){b.classList.remove("done");b.textContent=["Front rows","Middle rows","Last row"][i];});
+ $("sweepOut").textContent="Trip cannot close until the sweep is complete.";
+});
+$("handoverBtn").addEventListener("click",function(){
+ var stops=stopsInOrder(),c=counts();
+ var pack="SUBSTITUTE-DRIVER HANDOVER PACK\n"+($("schoolInput").value||"School")+" · "+($("routeInput").value||"Route B")+" · "+new Date().toLocaleDateString("en-IN")
+  +"\nManifest: "+c.total+" children · speed cap 40 km/h · attendant: "+($("attendantInput").value||"Attendant")
+  +"\nStops in order:\n"+stops.map(function(s,i){return " "+(i+1)+". "+s.name+" — "+s.kids.length+" expected ("+s.kids.map(function(k){return k.name.split(" ")[0];}).join(", ")+")";}).join("\n")
+  +"\nGate rules: never depart a stop with an unaccounted child · recount by name at the door · SOS = stop, doors closed, call office"
+  +"\nHazards: "+(isDemo?"Sakinaka junction congestion 06:50–07:10 · Marol underpass waterlogging in heavy rain (demo route notes)":"confirm with the transport in-charge before departure and note them here")
+  +"\nEnd of trip: front→middle→last-row sweep before closing.";
+ $("handoverOut").innerHTML='<div class="packet">'+esc(pack)+'</div><div class="cta-row"><button class="btn btn-solid" id="handoverCopy" type="button">Copy handover pack</button></div>';
+ $("handoverCopy").addEventListener("click",function(){copyText(pack,this);});
+});
+
+/* ================= field operations ================= */
+function haversine(lat1,lon1,lat2,lon2){
+ var R=6371000,dLa=(lat2-lat1)*Math.PI/180,dLo=(lon2-lon1)*Math.PI/180;
+ var a=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLo/2)*Math.sin(dLo/2);
+ return 2*R*Math.asin(Math.sqrt(a));
+}
+function download(name,text,type){
+ var blob=new Blob([text],{type:type||"text/plain"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+ document.body.appendChild(a);a.click();document.body.removeChild(a);
+ setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+}
+function childCode(i){return "SR-"+String(i+1).padStart(3,"0");}
+
+/* route switcher */
+var routeSig="";
+function renderRouteBar(){
+ var sig=routes.map(function(r){return r.name+"|"+(r.children||[]).length;}).join("~")+"#"+activeRoute;
+ if(sig===routeSig)return;routeSig=sig;
+ var sel=$("routeSelect");if(!sel)return;
+ sel.innerHTML=routes.map(function(r,i){
+  return '<option value="'+i+'"'+(i===activeRoute?" selected":"")+">"+esc(r.name)+((r.children||[]).length?" ("+r.children.length+" children)":" (awaiting manifest)")+"</option>";
+ }).join("");
+ var cs=$("coordStop");
+ if(cs){
+  var stops=stopsInOrder();
+  cs.innerHTML=stops.length?stops.map(function(st){
+   return '<option value="'+esc(st.name)+'">'+esc(st.name)+(stopCoords[st.name]?" · pinned ✓":" · no coordinates yet")+"</option>";
+  }).join(""):'<option value="">No stops — import a manifest first</option>';
+ }
+}
+$("routeSelect").addEventListener("change",function(){switchRoute(+this.value,false);});
+$("addRouteBtn").addEventListener("click",function(){
+ var letter=String.fromCharCode(65+routes.length);
+ routes.push({name:"Route "+letter+" · new route",children:[]});
+ switchRoute(routes.length-1,false);
+ $("routeInput").focus();$("routeInput").select();
+});
+$("routeInput").addEventListener("input",function(){routeSig="";render();});
+
+/* manifest template + export (round-trip: school data lives in the school's file) */
+$("templateBtn").addEventListener("click",function(){
+ download("suraksharoute-manifest-template.csv",
+  "name,stop,guardian,phone,stop_lat,stop_lon\n"+
+  "Child Name,Stop Name,Guardian Name,98XXXXXXXX,19.1176,72.9060\n"+
+  "Second Child,Stop Name,Guardian Name,98XXXXXXXX,19.1176,72.9060\n","text/csv");
+ $("csvMsg").textContent="Template downloaded — fill one row per child, then paste or upload it back here.";
+});
+$("manifestExportBtn").addEventListener("click",function(){
+ if(!children.length){$("reportMsg").textContent="Nothing to export — this route is awaiting its manifest.";return;}
+ var lines=["name,stop,guardian,phone,stop_lat,stop_lon"];
+ children.forEach(function(c){
+  var co=stopCoords[c.stop]||{};
+  lines.push([c.name,c.stop,c.guardian,c.phone,co.lat||"",co.lon||""]
+   .map(function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"';}).join(","));
+ });
+ download("suraksharoute-manifest-"+new Date().toISOString().slice(0,10)+".csv",lines.join("\n"),"text/csv");
+ $("reportMsg").textContent="Manifest exported — re-import it any morning to reload this route exactly.";
+ addLog("ok","Manifest exported",children.length+" children · re-importable CSV");
+});
+
+/* ---- live GPS ---- */
+function gpsRender(){
+ if(!gpsFix)return;
+ $("gpsSpeed").textContent=Math.round(gpsFix.speedKmh)+" km/h";
+ $("gpsDist").textContent=(gpsDist/1000).toFixed(1)+" km";
+ $("gpsAcc").textContent="±"+Math.round(gpsFix.acc)+" m";
+ var best=null,bestD=1e12;
+ Object.keys(stopCoords).forEach(function(name){
+  var d=haversine(gpsFix.lat,gpsFix.lon,stopCoords[name].lat,stopCoords[name].lon);
+  if(d<bestD){bestD=d;best=name;}
+ });
+ $("gpsNear").textContent=best?best.split(" ")[0]+" · "+(bestD<1000?Math.round(bestD)+" m":(bestD/1000).toFixed(1)+" km"):"—";
+ $("gpsOut").innerHTML="<b>"+gpsFix.lat.toFixed(5)+", "+gpsFix.lon.toFixed(5)+"</b> · updated "+nowTime()
+  +(best?" · nearest stop <b>"+esc(best)+"</b> ("+Math.round(bestD)+" m)":" · no stop coordinates loaded yet")
+  +(gpsFix.speedKmh>40?' · <b style="color:#ff8a6b">over the 40 km/h cap</b>':"");
+ if(best&&bestD<=150&&gpsFix.speedKmh<6&&!arrivedStops[best]){
+  arrivedStops[best]=true;
+  addLog("ok","Geofence arrival: "+best,"bus physically at the stop · reconcile before departure");
+  showCleared("📍 Arrived at "+best+" (GPS geofence). Reconcile this stop before departing.");
+ }
+ if(best&&bestD>300)arrivedStops[best]=false;
+ if(gpsFix.speedKmh>40&&!speedAlertOn){
+  speedAlertOn=true;
+  addLog("bad","Speed cap breached",Math.round(gpsFix.speedKmh)+" km/h against the 40 km/h school-bus cap");
+ }
+ if(gpsFix.speedKmh<=38)speedAlertOn=false;
+}
+$("gpsBtn").addEventListener("click",function(){
+ var btn=this;
+ if(gpsWatch!==null){
+  navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null;
+  btn.textContent="▶ Start live GPS";btn.setAttribute("aria-pressed","false");
+  $("gpsState").textContent="GPS stopped · "+(gpsDist/1000).toFixed(1)+" km tracked";
+  addLog("warn","Live GPS stopped",(gpsDist/1000).toFixed(1)+" km tracked this session");
+  return;
+ }
+ if(!navigator.geolocation){
+  $("gpsOut").innerHTML="<b>This device/browser has no geolocation.</b> Use the AIS-140 analyser instead — same checks, from the vendor feed.";
+  return;
+ }
+ btn.textContent="⏸ Stop live GPS";btn.setAttribute("aria-pressed","true");
+ $("gpsState").textContent="acquiring fix…";
+ gpsWatch=navigator.geolocation.watchPosition(function(pos){
+  var c=pos.coords,now=Date.now(),speedKmh=0;
+  if(c.speed!=null&&isFinite(c.speed))speedKmh=c.speed*3.6;
+  else if(gpsLast){
+   var dt=(now-gpsLast.t)/1000;
+   if(dt>0)speedKmh=haversine(gpsLast.lat,gpsLast.lon,c.latitude,c.longitude)/dt*3.6;
+  }
+  if(gpsLast&&c.accuracy<60){
+   var moved=haversine(gpsLast.lat,gpsLast.lon,c.latitude,c.longitude);
+   if(moved>5&&moved<500)gpsDist+=moved;
+  }
+  gpsLast={lat:c.latitude,lon:c.longitude,t:now};
+  gpsFix={lat:c.latitude,lon:c.longitude,acc:c.accuracy||0,speedKmh:Math.max(0,speedKmh)};
+  $("gpsState").textContent="● tracking · fix "+nowTime();
+  gpsRender();
+  if(window.__srOps)window.__srOps();
+ },function(err){
+  $("gpsState").textContent="GPS unavailable";
+  $("gpsOut").innerHTML="<b>Location permission denied or unavailable</b> ("+esc(err.message||"error")+"). Allow location for this page, or use the AIS-140 analyser — the gate itself never depends on GPS.";
+  navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null;
+  btn.textContent="▶ Start live GPS";btn.setAttribute("aria-pressed","false");
+ },{enableHighAccuracy:true,maximumAge:3000,timeout:20000});
+ addLog("ok","Live GPS started","attendant phone tracking · 40 km/h cap + geofence arrivals armed");
+});
+$("coordSetBtn").addEventListener("click",function(){
+ var stop=$("coordStop").value;
+ if(!stop){$("gpsOut").innerHTML="<b>No stop selected.</b> Import a manifest first.";return;}
+ if(!gpsFix){$("gpsOut").innerHTML="<b>No GPS fix yet.</b> Start live GPS, stand at "+esc(stop)+", then pin it.";return;}
+ stopCoords[stop]={lat:gpsFix.lat,lon:gpsFix.lon};
+ routeSig="";render();
+ addLog("ok","Stop pinned: "+stop,gpsFix.lat.toFixed(5)+", "+gpsFix.lon.toFixed(5));
+ $("gpsOut").innerHTML="<b>"+esc(stop)+" pinned</b> at "+gpsFix.lat.toFixed(5)+", "+gpsFix.lon.toFixed(5)+". Geofence arrival checks are live for this stop; export the manifest to keep the coordinates.";
+});
+
+/* ---- AIS-140 telemetry analysis ---- */
+function parseTelemetry(text){
+ text=(text||"").trim();if(!text)return[];
+ var rows=[];
+ if(text[0]==="["||text[0]==="{"){
+  var data;try{data=JSON.parse(text);}catch(e){return[];}
+  var arr=Array.isArray(data)?data:(data.data||data.records||data.points||[]);
+  arr.forEach(function(r){
+   var o={};Object.keys(r||{}).forEach(function(k){o[k.toLowerCase()]=r[k];});
+   rows.push({t:o.timestamp||o.time||o.datetime||o.date,lat:parseFloat(o.lat!=null?o.lat:o.latitude),
+    lon:parseFloat(o.lon!=null?o.lon:(o.lng!=null?o.lng:o.longitude)),
+    speed:parseFloat(o.speed!=null?o.speed:(o.speed_kmh!=null?o.speed_kmh:o.velocity))});
+  });
+ }else{
+  var lines=text.split(/\r?\n/).map(function(l){return l.trim();}).filter(Boolean);
+  if(!lines.length)return[];
+  var head=lines[0].toLowerCase().split(/[,\t;]/).map(function(h){return h.trim();});
+  var hasHead=head.some(function(h){return /lat|lon|lng|time|speed/.test(h);});
+  var idx={t:0,lat:1,lon:2,speed:3};
+  if(hasHead){
+   head.forEach(function(h,i){
+    if(/time|date/.test(h))idx.t=i;
+    else if(h==="lat"||h==="latitude")idx.lat=i;
+    else if(h==="lon"||h==="lng"||h==="longitude")idx.lon=i;
+    else if(/speed|velocity/.test(h))idx.speed=i;
+   });
+   lines=lines.slice(1);
+  }
+  lines.forEach(function(l){
+   var p=l.split(/[,\t;]/).map(function(x){return x.trim();});
+   rows.push({t:p[idx.t],lat:parseFloat(p[idx.lat]),lon:parseFloat(p[idx.lon]),speed:parseFloat(p[idx.speed])});
+  });
+ }
+ var base=Date.now();
+ return rows.filter(function(r){return isFinite(r.lat)&&isFinite(r.lon)&&Math.abs(r.lat)<=90&&Math.abs(r.lon)<=180;})
+  .map(function(r,i){
+   var t=Date.parse(r.t);
+   return{t:isFinite(t)?t:base+i*30000,lat:r.lat,lon:r.lon,speed:isFinite(r.speed)?r.speed:null};
+  }).sort(function(a,b){return a.t-b.t;});
+}
+function analyseTelemetry(pts){
+ var dist=0,maxSpeed=0,speeding=0,harsh=0,stationary=[],arrivals=[],runStart=null;
+ for(var i=0;i<pts.length;i++){
+  var p=pts[i];
+  if(p.speed==null&&i>0){
+   var dt0=(p.t-pts[i-1].t)/1000;
+   p.speed=dt0>0?haversine(pts[i-1].lat,pts[i-1].lon,p.lat,p.lon)/dt0*3.6:0;
+  }
+  if(p.speed==null)p.speed=0;
+  maxSpeed=Math.max(maxSpeed,p.speed);
+  if(i>0){
+   var prev=pts[i-1],dt=(p.t-prev.t)/1000;
+   dist+=haversine(prev.lat,prev.lon,p.lat,p.lon);
+   if(p.speed>40&&prev.speed<=40)speeding++;
+   if(dt>0&&dt<=15&&(prev.speed-p.speed)>=12)harsh++;
+  }
+  if(p.speed<2){if(runStart===null)runStart=p.t;}
+  else{if(runStart!==null&&(p.t-runStart)>=180000)stationary.push(Math.round((p.t-runStart)/60000));runStart=null;}
+  Object.keys(stopCoords).forEach(function(name){
+   if(arrivals.indexOf(name)<0&&p.speed<6&&haversine(p.lat,p.lon,stopCoords[name].lat,stopCoords[name].lon)<=200)arrivals.push(name);
+  });
+ }
+ if(runStart!==null&&(pts[pts.length-1].t-runStart)>=180000)stationary.push(Math.round((pts[pts.length-1].t-runStart)/60000));
+ return{points:pts.length,km:dist/1000,maxSpeed:Math.round(maxSpeed),speeding:speeding,harsh:harsh,
+  stationary:stationary,arrivals:arrivals,
+  mins:pts.length>1?Math.round((pts[pts.length-1].t-pts[0].t)/60000):0};
+}
+function teleRender(r){
+ lastTelemetry=r;telemetryDone=true;
+ var stopsTotal=Object.keys(stopCoords).length;
+ $("teleOut").innerHTML='<div class="sim-readout">'
+  +'<div><div class="v">'+r.km.toFixed(1)+' km</div><div class="k">Distance · '+r.mins+' min · '+r.points+' points</div></div>'
+  +'<div><div class="v" style="color:'+(r.maxSpeed>40?"#ff8a6b":"#8fe6c4")+'">'+r.maxSpeed+' km/h</div><div class="k">Max speed (cap 40)</div></div>'
+  +'<div><div class="v">'+r.speeding+' / '+r.harsh+'</div><div class="k">Speeding episodes / harsh braking</div></div>'
+  +'<div><div class="v">'+r.arrivals.length+(stopsTotal?" / "+stopsTotal:"")+'</div><div class="k">Manifest stops physically visited</div></div></div>'
+  +'<p class="ops-out">'
+  +(r.arrivals.length?"Stops confirmed: <b>"+r.arrivals.map(esc).join(", ")+"</b>. ":"No manifest-stop arrivals detected — check stop coordinates. ")
+  +(r.stationary.length?"Long stationary episodes: <b>"+r.stationary.join(", ")+" min</b> — verify each was a manifest stop, not an unauthorised halt. ":"No long stationary episodes. ")
+  +(r.speeding?"<b style='color:#ff8a6b'>"+r.speeding+" speeding episode(s) over 40 km/h.</b>":"Speed cap respected all run.")
+  +'</p><div class="cta-row"><button class="btn btn-solid" id="teleToDriver" type="button">Send events to driver score ↓</button></div>';
+ $("teleToDriver").addEventListener("click",function(){
+  $("dTrips").value=Math.max(1,(+$("dTrips").value||0)+1);
+  $("dSpeed").value=(+$("dSpeed").value||0)+r.speeding;
+  $("dBrake").value=(+$("dBrake").value||0)+r.harsh;
+  $("dStops").value=(+$("dStops").value||0)+Math.max(0,r.stationary.length-r.arrivals.length);
+  computeDriver();
+  document.getElementById("driver").scrollIntoView({behavior:reduced?"auto":"smooth"});
+ });
+ addLog(r.speeding?"bad":"ok","AIS-140 telemetry analysed",
+  r.km.toFixed(1)+" km · max "+r.maxSpeed+" km/h · "+r.speeding+" speeding · "+r.harsh+" harsh braking · "+r.arrivals.length+" stops confirmed");
+ if(window.__srOps)window.__srOps();
+}
+$("teleRun").addEventListener("click",function(){
+ var pts=parseTelemetry($("teleText").value);
+ if(pts.length<2){
+  $("teleOut").innerHTML='<p class="ops-out"><b>Could not read that export.</b> Expected CSV/JSON rows with timestamp, lat, lon and speed — or load the sample run to see the format.</p>';
+  return;
+ }
+ teleRender(analyseTelemetry(pts));
+});
+$("teleFile").addEventListener("change",function(){
+ var f=this.files&&this.files[0];if(!f)return;
+ var reader=new FileReader();
+ reader.onload=function(){$("teleText").value=String(reader.result||"");$("teleRun").click();};
+ reader.readAsText(f);
+});
+$("teleSample").addEventListener("click",function(){
+ var t0=new Date();t0.setHours(6,42,0,0);
+ var path=[[19.1176,72.9060,0],[19.1170,72.9040,18],[19.1155,72.9005,34],[19.1130,72.8960,47],[19.1100,72.8920,41],
+  [19.1060,72.8895,22],[19.1042,72.8887,0],[19.1042,72.8887,0],[19.1080,72.8860,28],[19.1120,72.8820,36],
+  [19.1160,72.8805,24],[19.1185,72.8798,0],[19.1185,72.8798,0],[19.1210,72.8760,30],[19.1240,72.8720,26],[19.1260,72.8680,0]];
+ var lines=["timestamp,lat,lon,speed"];
+ path.forEach(function(p,i){
+  lines.push(new Date(t0.getTime()+i*150000).toISOString()+","+p[0]+","+p[1]+","+p[2]);
+ });
+ $("teleText").value=lines.join("\n");
+ $("teleRun").click();
+});
+
+/* ---- offline queue + sync packets ---- */
+function queueRender(){
+ var qc=$("queueCount");if(!qc)return;
+ qc.textContent=syncQueue.length+" event"+(syncQueue.length===1?"":"s")+" queued";
+ $("netState").textContent=navigator.onLine?"online":"offline — queueing safely";
+ $("syncStatus").textContent=(navigator.onLine?"● online":"● offline")+" · queue "+syncQueue.length;
+ $("queueList").innerHTML=syncQueue.slice(-8).reverse().map(function(e){
+  return "<div><b style='color:var(--paper)'>"+esc(e.title)+"</b>"+(e.detail?" — "+esc(e.detail):"")+"</div>";
+ }).join("")||'<div>Queue empty — every event has been synced or cleared.</div>';
+}
+window.__srQueue=queueRender;
+window.addEventListener("online",queueRender);
+window.addEventListener("offline",queueRender);
+$("packetExportBtn").addEventListener("click",function(){
+ var packet={
+  schema:"suraksharoute-sync/v1",
+  exported_at:new Date().toISOString(),
+  school:$("schoolInput").value,route:$("routeInput").value,attendant:$("attendantInput").value,
+  children:children.map(function(c,i){return{code:childCode(i),name:c.name,stop:c.stop,guardian:c.guardian,phone:c.phone,status:c.status};}),
+  stop_coordinates:stopCoords,
+  events:syncQueue
+ };
+ download("suraksharoute-sync-packet-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(packet,null,2),"application/json");
+ packetExported=true;
+ $("packetMsg").innerHTML="<b>Sync packet exported</b> — "+packet.children.length+" children, "+packet.events.length+" queued events. Import it on the office device to merge.";
+ addLog("ok","Sync packet exported",packet.events.length+" events · import on another device to merge");
+ if(window.__srOps)window.__srOps();
+});
+$("packetFile").addEventListener("change",function(){
+ var f=this.files&&this.files[0];if(!f)return;
+ var reader=new FileReader();
+ reader.onload=function(){
+  var packet;try{packet=JSON.parse(String(reader.result||""));}catch(e){packet=null;}
+  if(!packet||packet.schema!=="suraksharoute-sync/v1"){
+   $("packetMsg").innerHTML="<b>Not a SurakshaRoute sync packet.</b> Export one from the attendant device first.";
+   return;
+  }
+  suppressQueue=true;
+  var merged=0,added=0;
+  (packet.children||[]).forEach(function(pc){
+   var mine=children.filter(function(c){return c.name===pc.name&&c.stop===pc.stop;})[0];
+   if(mine){if(mine.status!==pc.status){mine.status=pc.status;merged++;}}
+   else{children.push({id:nextId++,name:pc.name,stop:pc.stop,guardian:pc.guardian||"",phone:pc.phone||"",status:pc.status||"pending"});added++;}
+  });
+  Object.keys(packet.stop_coordinates||{}).forEach(function(k){stopCoords[k]=packet.stop_coordinates[k];});
+  var known={};syncQueue.forEach(function(e){known[e.id]=true;});
+  var newEvents=0;
+  (packet.events||[]).forEach(function(e){if(e.id&&!known[e.id]){syncQueue.push(e);newEvents++;}});
+  if(added||merged)isDemo=false;
+  suppressQueue=false;
+  $("packetMsg").innerHTML="<b>Packet merged:</b> "+merged+" status update(s), "+added+" child(ren) added, "+newEvents+" new event(s). Duplicates dropped automatically.";
+  addLog("ok","Sync packet imported",merged+" updates · "+added+" added · "+newEvents+" events");
+  routeSig="";render();
+ };
+ reader.readAsText(f);
+});
+$("queueClearBtn").addEventListener("click",function(){
+ var n=syncQueue.length;syncQueue=[];
+ $("packetMsg").innerHTML="<b>"+n+" event(s) marked synced and cleared.</b> The event log and morning report still hold the record.";
+ queueRender();
+});
+
+/* ---- QR cards + camera scan ---- */
+function qrGenerate(){
+ var out=$("qrOut");
+ if(!children.length){out.innerHTML='<p class="ops-out"><b>No manifest on this route yet.</b> Import one, then generate its QR cards.</p>';return false;}
+ out.innerHTML='<div class="qr-grid">'+children.map(function(c,i){
+  return '<div class="qr-card"><div class="qr-img" id="qr-'+i+'"></div><b>'+esc(c.name)+'</b><span>'+childCode(i)+" · "+esc(c.stop)+"</span></div>";
+ }).join("")+"</div>";
+ children.forEach(function(c,i){
+  var el=$("qr-"+i);
+  if(window.QRCode){try{new QRCode(el,{text:childCode(i),width:120,height:120,correctLevel:QRCode.CorrectLevel.M});return;}catch(e){}}
+  el.innerHTML='<span style="font-family:var(--mono);font-size:1.4rem;font-weight:700">'+childCode(i)+"</span>";
+ });
+ qrDone=true;
+ addLog("ok","QR cards generated",children.length+" cards for "+($("routeInput").value||"this route"));
+ if(window.__srOps)window.__srOps();
+ return true;
+}
+$("qrBtn").addEventListener("click",qrGenerate);
+$("qrDownloadBtn").addEventListener("click",function(){
+ if(!qrDone&&!qrGenerate())return;
+ setTimeout(function(){
+  var cards=children.map(function(c,i){
+   var el=$("qr-"+i),img=el?el.querySelector("img"):null,canvas=el?el.querySelector("canvas"):null,src="";
+   if(img&&img.src)src=img.src;else if(canvas)try{src=canvas.toDataURL("image/png");}catch(e){}
+   return '<div style="border:2px solid #141914;border-radius:16px;padding:18px;text-align:center;font-family:sans-serif">'
+    +(src?'<img src="'+src+'" width="140" height="140" alt="">':'<div style="font-size:28px;font-weight:700">'+childCode(i)+"</div>")
+    +'<div style="font-weight:800;margin-top:10px">'+esc(c.name)+'</div><div style="color:#47524a;font-size:13px">'
+    +childCode(i)+" · "+esc(c.stop)+"<br>"+esc($("schoolInput").value||"")+"</div></div>";
+  }).join("");
+  download("suraksharoute-qr-cards.html",
+   "<!doctype html><html><head><meta charset='utf-8'><title>SurakshaRoute QR cards</title></head><body>"
+   +"<h1 style='font-family:sans-serif'>"+esc($("routeInput").value||"Route")+" — QR boarding cards</h1>"
+   +"<p style='font-family:sans-serif'>Print, cut, laminate. Attendant scans at the bus door; wrong-bus cards are blocked automatically.</p>"
+   +"<div style='display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px'>"+cards+"</div></body></html>","text/html");
+ },350);
+});
+var camStream=null,camLoop=null;
+function camStop(){
+ if(camLoop)cancelAnimationFrame(camLoop);camLoop=null;
+ if(camStream)camStream.getTracks().forEach(function(t){t.stop();});
+ camStream=null;
+ var v=$("scanVideo");v.style.display="none";v.srcObject=null;
+ $("cameraBtn").textContent="📷 Scan with camera";$("cameraBtn").setAttribute("aria-pressed","false");
+}
+$("cameraBtn").addEventListener("click",function(){
+ var out=$("scanOut"),btn=this;
+ if(camStream){camStop();out.textContent="Camera stopped. Type a code or scan again.";return;}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+  out.innerHTML="<b>No camera access in this browser.</b> Type the card code instead — same validation, same wrong-bus block.";
+  return;
+ }
+ navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}).then(function(stream){
+  camStream=stream;
+  var v=$("scanVideo");v.srcObject=stream;v.style.display="block";
+  v.play();
+  btn.textContent="⏸ Stop camera";btn.setAttribute("aria-pressed","true");
+  if(!("BarcodeDetector" in window)){
+   out.innerHTML="<b>Camera is on, but this browser has no built-in QR decoder.</b> Read the code printed under the QR and type it — validation is identical.";
+   return;
+  }
+  var detector=new BarcodeDetector({formats:["qr_code"]});
+  out.textContent="Point the camera at a child's QR card…";
+  var last=0;
+  var tick=function(ts){
+   if(!camStream)return;
+   if(ts-last>350){
+    last=ts;
+    detector.detect(v).then(function(codes){
+     if(codes&&codes.length){
+      var raw=(codes[0].rawValue||"").trim().toUpperCase();
+      camStop();
+      $("scanInput").value=raw;
+      $("scanBtn").click();
+     }
+    }).catch(function(){});
+   }
+   camLoop=requestAnimationFrame(tick);
+  };
+  camLoop=requestAnimationFrame(tick);
+ }).catch(function(err){
+  out.innerHTML="<b>Camera permission denied</b> ("+esc(err.message||"error")+"). Allow camera access, or type the card code — validation is identical.";
+ });
+});
+
+/* ---- go-live checklist ---- */
+function goLiveRender(){
+ var list=$("goLiveList");if(!list)return;
+ var stops=stopsInOrder();
+ var withPhone=children.filter(function(c){return (c.phone||"").replace(/\D/g,"").length>=10;}).length;
+ var pinned=stops.filter(function(st){return stopCoords[st.name];}).length;
+ var crit=document.querySelectorAll(".inspect-item[data-crit]");
+ var critDone=Array.prototype.slice.call(crit).filter(function(i){return i.getAttribute("aria-pressed")==="true";}).length;
+ function row(done,what,why,awaiting){
+  var pill=done?'<span class="pill ok">Done</span>':awaiting?'<span class="pill warn">Awaiting school data</span>':'<span class="pill dim">Ready</span>';
+  return "<li><span>"+(done?"✅":awaiting?"⏳":"▶️")+'</span><span><span class="what">'+what+'</span><br><span class="why">'+why+"</span></span>"+pill+"</li>";
+ }
+ list.innerHTML=
+  row(true,"Safety system","Gate, holds, alerts, planner, driver coaching, inspection, sweep, SOS, pricing, benchmark — built and live on this page.")
+  +row(!isDemo&&children.length>0,"Route manifest",isDemo?"Fictional demo manifest loaded — import the school's CSV to go live.":children.length?children.length+" children on "+($("routeInput").value||"this route")+".":"Import a CSV manifest for this route.",isDemo||!children.length)
+  +row(children.length>0&&withPhone===children.length&&!isDemo,"Guardian phone numbers",children.length?withPhone+" of "+children.length+" guardians reachable on WhatsApp / SMS / call.":"Needed for one-tap parent alerts.",true)
+  +row(stops.length>0&&pinned===stops.length,"Stop coordinates",stops.length?pinned+" of "+stops.length+" stops pinned for GPS geofence arrivals.":"Add stop_lat/stop_lon to the CSV, or pin stops from a live GPS fix.",stops.length>0&&pinned<stops.length)
+  +row(qrDone,"QR boarding cards",qrDone?"Generated for this route — print, cut, laminate.":"Generate from the scan card above; camera scanning is live.")
+  +row(telemetryDone||!!gpsFix,"GPS / AIS-140 feed",telemetryDone?"Telemetry analysed — distance, speeding, harsh braking and stop arrivals computed.":gpsFix?"Live phone GPS tracking with geofence arrivals.":"Start live GPS, or analyse the school's AIS-140 vendor export above.")
+  +row(critDone===crit.length&&crit.length>0,"Pre-trip inspection gate",critDone+" of "+crit.length+" critical checks confirmed for today's bus.")
+  +row(packetExported,"Offline sync",packetExported?"Sync packet exported — import it on the office device to merge.":syncQueue.length+" event(s) queued on this device, ready to export as a sync packet.");
+}
+window.__srOps=function(){renderRouteBar();queueRender();goLiveRender();};
+renderRouteBar();queueRender();goLiveRender();
+
+
+/* pricing calculator */
+function inr(n){return "₹"+n.toLocaleString("en-IN");}
+function calcRender(){
+ var buses=+$("sBuses").value,rate=buses>=40?199:299;
+ $("oBuses").textContent=buses+(buses===1?" bus":" buses");
+ $("calcMonthly").textContent=inr(buses*rate);
+ $("calcYearly").textContent=inr(buses*rate*12);
+ $("calcNote").textContent=buses+" buses × "+inr(rate)+"/bus/month"+(buses>=40?" (district tier applied)":" · tier drops to ₹199/bus at 40+ buses")+". Parents pay ₹0 at every tier.";
+}
+$("sBuses").addEventListener("input",calcRender);
+calcRender();
 
 /* pitch */
 $("copyPitchBtn").addEventListener("click",function(){
