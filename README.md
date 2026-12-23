@@ -74,7 +74,7 @@ index.html          page shell (~58 KB markup)
 src/core/           pure logic, unit-tested (manifest, pricing, geo, planning, text)
 src/js/             UI modules (motion, dispatch desk, planner, command centre, field ops…)
 src/styles/         numbered CSS layers
-src/assets/         hero illustration (optimised data-URI module)
+src/assets/         real hero photograph, credited (optimised data-URI module)
 scripts/            zero-dependency bundler + dev server
 tests/              node:test core unit tests + smoke/honest-claims guardrails
 docs/               architecture · development · privacy · roadmap

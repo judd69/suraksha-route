@@ -1,4 +1,7 @@
-/* pricing-pitch.js — Published-pricing calculator and the copyable pitch.
+/* pricing-pitch.js — Published-pricing calculator.
+   (Filename kept from the original module split; the copyable-pitch control
+   was removed from the page — internal pitch copy does not belong in the
+   public webapp.)
    Shared-scope module: scripts/build.mjs concatenates src/js/*.js in manifest
    order inside one IIFE, after src/core/*.js. Top-level `var`/`function`
    declarations are therefore visible to later modules. Do not add top-level
@@ -13,9 +16,3 @@ function calcRender(){
 }
 $("sBuses").addEventListener("input",calcRender);
 calcRender();
-
-/* pitch */
-$("copyPitchBtn").addEventListener("click",function(){
- copyText("SurakshaRoute — Every child accounted for. Every morning. India's school buses already have GPS; what they don't have is verification. We reconcile expected-vs-boarded at every stop and hold the bus on mismatch, alert parents on WhatsApp in one tap, score route risk before departure and coach drivers from GPS events. Zero new hardware, no child face recognition. 🇮🇳",this);
- $("copyMsg").textContent="Pitch copied ✓";
-});

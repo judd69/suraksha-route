@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.1 — 2026-12-23
+
+- Webapp UI stays in English by default; the ALERT LANGUAGE toggle switches
+  parent/school alert messages between English and Hinglish only.
+- Hero is now a real photograph (school children in uniform on a bus in
+  Wadgaon, Maharashtra; NEOSiAM 18+ via Pexels, free licence, credited in
+  the caption) — the earlier AI-generated illustration is gone.
+- Removed the internal "Copy the one-line pitch" control from the public
+  page.
+
 ## 0.2.0 — 2026-12-23
 
 Restructured from a single 1.18 MB `index.html` into a senior-engineer repo,

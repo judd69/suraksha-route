@@ -1,1 +1,31 @@
-{"author":"Jude Davies","description":"SurakshaRoute — school-transport safety dispatch desk. Every child accounted for. Every morning.","engines":{"node":">=20"},"homepage":"https://judd69.github.io/suraksha-route/","keywords":["school-transport","child-safety","boarding-reconciliation","ais-140","india"],"license":"MIT","name":"suraksha-route","private":true,"repository":{"type":"git","url":"https://github.com/judd69/suraksha-route.git"},"scripts":{"build":"node scripts/build.mjs","build:check":"node scripts/build.mjs --check","check":"npm run build:check && npm test && node --check dist/app.js","serve":"node scripts/serve.mjs","test":"node --test tests/*.test.mjs"},"type":"module","version":"0.2.0"}
+{
+  "author": "Jude Davies",
+  "description": "SurakshaRoute \u2014 school-transport safety dispatch desk. Every child accounted for. Every morning.",
+  "engines": {
+    "node": ">=20"
+  },
+  "homepage": "https://judd69.github.io/suraksha-route/",
+  "keywords": [
+    "school-transport",
+    "child-safety",
+    "boarding-reconciliation",
+    "ais-140",
+    "india"
+  ],
+  "license": "MIT",
+  "name": "suraksha-route",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/judd69/suraksha-route.git"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:check": "node scripts/build.mjs --check",
+    "check": "npm run build:check && npm test && node --check dist/app.js",
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "type": "module",
+  "version": "0.2.1"
+}

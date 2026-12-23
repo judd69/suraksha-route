@@ -9,7 +9,7 @@ for a real run is a real school's manifest — not more software.
 - [ ] A real single-route pilot (14 days, ₹0), judged on detection time,
       with results published either way.
 - [ ] GitHub Pages live demo linked from the README.
-- [ ] Hero image as a real `assets/hero.webp` file once binary commits are
+- [ ] Hero photo as a real `assets/hero.jpg` file once binary commits are
       available (today: optimised data-URI module, see ARCHITECTURE.md).
 
 ## Needs a school/vendor account (not claimed as done)

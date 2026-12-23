@@ -25,9 +25,9 @@ src/
     calibration-privacy.js    ETA calibration, privacy audit, benchmark export
     command-centre.js         Role screens, SOS, replay, inspection, scan, sweep
     field-ops.js              GPS/geofence, AIS-140 telemetry, offline sync, QR, go-live
-    pricing-pitch.js          Pricing calculator, copyable pitch
+    pricing-pitch.js          Pricing calculator
   styles/                   Numbered CSS layers, concatenated in order
-  assets/hero.js            Hero illustration as an optimised data-URI module
+  assets/hero.js            Real hero photograph (credited) as a data-URI module
 scripts/
   build.mjs                 Zero-dependency bundler (+ --check for CI)
   serve.mjs                 Tiny static dev server
@@ -88,4 +88,4 @@ the moment to revisit — see [ROADMAP.md](ROADMAP.md).
   exported/imported sync packets.
 - The hero image is a data-URI module because this repository is pushed
   through a UTF-8-only connector. When binary commits are available, move it
-  to `assets/hero.webp` and point `#heroImg` at it directly.
+  to `assets/hero.jpg` and point `#heroImg` at it directly.

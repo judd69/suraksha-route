@@ -56,3 +56,17 @@ test("honest-claims guardrails stay in the shipped page", () => {
   assert.match(html, /₹199/);
   assert.match(html, /No child face recognition|no child face recognition/);
 });
+
+test("English UI by default, Hinglish scoped to parent alerts", () => {
+  assert.match(html, /data-lang="en" type="button" aria-pressed="true">English/);
+  assert.match(html, /data-lang="hi" type="button" aria-pressed="false">Hinglish/);
+  assert.match(app, /lang="en"/);
+  assert.match(app, /Namaste .*bus mein board nahi hue\/hui hain/);
+});
+
+test("real hero photo, credited; no internal copy-pitch control", () => {
+  assert.match(html, /no AI illustration/);
+  assert.match(html, /NEOSiAM 18\+ via Pexels/);
+  assert.doesNotMatch(html + app, /copyPitchBtn|copyMsg|Copy the one-line pitch/);
+  assert.doesNotMatch(html, /Illustration of children boarding/);
+});
